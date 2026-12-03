@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('home');
-})->name('home');
+});
 
 // why setup route here? because we want to have a route for the login and register pages, 
 // so that we can use the route names in the navbar component.
@@ -16,9 +16,9 @@ Route::get('/login', function () {
 })->name('login');
 
 
-// Route::get('/login', function () {
-//     return view('login');
-// })->name('login');
+Route::get('/signup', function () {
+    return view('signup');
+})->name('signup');
 
 // route for register page
 // Route::get('/register', function () {
