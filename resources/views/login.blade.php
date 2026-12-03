@@ -34,7 +34,7 @@
             <br><br><br>
 
             <p>Don't have an account?
-                <a href="{{ route('register') }}">Sign up</a>
+                <a href="{{ route('signup') }}">Sign up</a>
             </p>
         </div>
     </form>

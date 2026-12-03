@@ -42,7 +42,7 @@
         </button>
 
         <!-- Brand -->
-        <a class="navbar-brand fw-bold mb-0 text-nowrap" href="index.php">
+        <a class="navbar-brand fw-bold mb-0 text-nowrap" href="{{ route('home') }}">
             UTHM MerchHub
         </a>
 
@@ -123,11 +123,11 @@
             <ul class="navbar-nav mb-2 mb-lg-0">
 
                 <li class="nav-item">
-                    <a class="nav-link text-dark" href="index.php">Home</a>
+                    <a class="nav-link text-dark" href="{{ route('home') }}">Home</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link text-dark" href="products.php">Products</a>
+                    {{-- <a class="nav-link text-dark" href="products.php">Products</a> --}}
                 </li>
 
             </ul>
