@@ -106,7 +106,7 @@
                 <?php else: ?>
 
                     <!-- Guest User: Redirect to Login -->
-                    <a class="nav-link text-dark" href="login.php">
+                    <a class="nav-link text-dark" href="{{ route('login') }}">
                         <i class="fa-solid fa-circle-user"></i>
                     </a>
 

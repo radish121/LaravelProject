@@ -10,9 +10,15 @@ Route::get('/', function () {
 // so that we can use the route names in the navbar component.
 
 // route for login
+
 Route::get('/login', function () {
     return view('login');
 })->name('login');
+
+
+// Route::get('/login', function () {
+//     return view('login');
+// })->name('login');
 
 // route for register page
 // Route::get('/register', function () {
