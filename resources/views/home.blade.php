@@ -7,8 +7,38 @@
     {{-- Include the home.css file using Vite --}}
     @vite('resources/css/home.css')
 
-    <h1 class="title">Welcome to UTHM MerchHub!</h1>
+    <section class="hero-section">
+        <div class="container-fluid px-4 px-lg-5">
+            <div class="row align-items-center">
 
-    <p>Discover our campus merchandise.</p>
+                <!-- Left: Text -->
+                <div class="col-12 col-lg-6 hero-content">
+
+                    <!-- Desktop heading -->
+                    <h1 class="hero-title desktop-title mt-4">
+                        WEAR THE CAMPUS
+                    </h1>
+
+
+                    <p class="hero-description">
+                        Hoodies, mugs, tote bags and more, made for students and staff at UTHM. Browse the full range and order online.
+                    </p>
+
+                    <a href="products.php" class="btn hero-btn rounded-pill">
+                        Shop Now
+                    </a>
+
+                </div>
+
+                <!-- Right: Product image -->
+                <div class="col-12 col-lg-6">
+                    <img src="{{ asset('images/hero-image.png') }}"
+                        alt="UTHM Campus Jacket Collection"
+                        class="img-fluid">
+                </div>
+
+            </div>
+        </div>
+    </section>
 
 @endsection

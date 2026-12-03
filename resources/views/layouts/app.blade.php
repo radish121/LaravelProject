@@ -28,7 +28,7 @@
 
     @include('partials.navbar')
 
-    <main class="container my-4">
+    <main>
         @yield('content')
     </main>
 
