@@ -127,7 +127,7 @@
                 </li>
 
                 <li class="nav-item">
-                    {{-- <a class="nav-link text-dark" href="products.php">Products</a> --}}
+                    <a class="nav-link text-dark" href="#">Products</a>
                 </li>
 
             </ul>
