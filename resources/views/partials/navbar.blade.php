@@ -1,0 +1,138 @@
+
+<style>
+    .navbar-brand {
+        font-family: "Bricolage Grotesque", Georgia, serif;
+        font-weight: 800;
+    }
+
+    .dropdown-menu .dropdown-item {
+        font-size: .9rem;
+        padding: 0.4rem 1.2rem;
+    }
+
+    .navbar .navbar-nav .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: auto;
+        z-index: 1050;
+        margin-top: .5rem;
+    }
+
+    .dropdown-item:active {
+        background-color: #D7E8FF;
+        color: black;
+    }
+    
+
+</style>
+
+<nav class="navbar navbar-expand-lg shadow-sm px-3 px-lg-4">
+    <div class="container-fluid">
+
+        <!-- Hamburger -->
+        <button class="navbar-toggler border-0 p-0 me-3"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Brand -->
+        <a class="navbar-brand fw-bold mb-0 text-nowrap" href="index.php">
+            UTHM MerchHub
+        </a>
+
+        <!-- Icons -->
+        <ul class="navbar-nav flex-row align-items-center gap-3 gap-lg-0 ms-auto order-2 order-lg-3">
+
+            <!-- Shopping Cart -->
+            <li class="nav-item">
+                <a class="nav-link text-dark" href="cart.php">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </a>
+            </li>
+
+
+            <!-- User Account -->
+            <li class="nav-item">
+
+                <?php if (isset($_SESSION['user_id'])): ?>
+
+                    <!-- Logged-in User: Dropdown -->
+                    <div class="dropdown">
+
+                        <a class="nav-link text-dark"
+                        href="#"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+
+                            <i class="fa-solid fa-circle-user"></i>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+
+                            <li>
+                                <a class="dropdown-item" href="profile.php">
+                                    <i class="fa-solid fa-user me-2"></i>
+                                    My Profile
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="order-history.php">
+                                    <i class="fa-solid fa-box me-2"></i>
+                                    My Orders
+                                </a>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li>
+                                <a class="dropdown-item text-danger" href="logout.php">
+                                    <i class="fa-solid fa-right-from-bracket me-2"></i>
+                                    Logout
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                <?php else: ?>
+
+                    <!-- Guest User: Redirect to Login -->
+                    <a class="nav-link text-dark" href="login.php">
+                        <i class="fa-solid fa-circle-user"></i>
+                    </a>
+
+                <?php endif; ?>
+
+            </li>
+
+
+        </ul>
+
+        <!-- Navigation Links -->
+        <div class="collapse navbar-collapse order-3 order-lg-2" id="mainNavbar">
+
+            <ul class="navbar-nav mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link text-dark" href="index.php">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-dark" href="products.php">Products</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+</nav>
