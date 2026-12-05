@@ -1,7 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProductController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('home');
@@ -25,4 +26,7 @@ Route::get('/signup', function () {
 Route::post('/signup', [AuthController::class, 'signup']);
 
 Route::post('/logout', [AuthController::class, 'logout']);
+
+// Route::post('/create-product', [ProductController::class, 'createProduct']);
+
 
