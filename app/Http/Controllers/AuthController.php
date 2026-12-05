@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
@@ -16,11 +18,16 @@ class AuthController extends Controller
     }
 
     public function signup(Request $request){ // to receive request data from register form
-        $request->validate([
+        $incomingFields =  $request->validate([
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:6|confirmed',
         ]);
-        return 'Hello from signup controller';
+
+        $incomingFields['password'] = bcrypt($incomingFields['password']); // hash the password before saving to database
+        $user = User::create($incomingFields); // create new user in the database
+
+        Auth::login($user); // log the user in after successful signup
+        return redirect('/');
     }
     
 }

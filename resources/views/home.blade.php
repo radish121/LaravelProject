@@ -7,6 +7,9 @@
     {{-- Include the home.css file using Vite --}}
     @vite('resources/css/home.css')
 
+    @auth
+        <p>Welcome, {{ auth()->user()->email}} ! </p>
+    @endauth
     <section class="hero-section">
         <div class="container-fluid px-4 px-lg-5">
             <div class="row align-items-center">
