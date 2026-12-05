@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Login - UTHM MerchHub')
+@section('title', 'Signup - UTHM MerchHub')
 
 @section('content')
 

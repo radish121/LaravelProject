@@ -41,6 +41,24 @@ class AuthController extends Controller
         return redirect('/');
     }
 
+    // to handle forgot password request
+    public function forgotPassword(Request $request){
+        $incomingFields = $request->validate([
+            'email' => 'required|email|unique:users,email',
+        ]);
+
+        if(Auth::attempt($incomingFields)){ // check if user exists in database{
+            $request->session()->regenerate(); // regenerate session to prevent session fixation attacks
+            // return redirect('/'); // redirect to reset password page after successful login
+        }
+
+        // return redirect('/login'); // redirect to login page after failed login
+        // return back with error message if no account found
+        return back()->withErrors([
+            'email' => 'No account found with that email address.',
+        ])->onlyInput('email');
+    }
+
     public function logout(Request $request){
         Auth::logout();
         return redirect('/');

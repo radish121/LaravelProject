@@ -27,6 +27,13 @@ Route::get('/signup', function () {
 
 Route::post('/signup', [AuthController::class, 'signup']);
 
+// route for forgot password
+Route::get('/forgot-password', function () {
+    return view('forgot-password');
+})->name('forgot-password');
+
+Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
+
 // route for logout
 Route::post('/logout', [AuthController::class, 'logout']);
 
