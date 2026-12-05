@@ -60,7 +60,7 @@
             <!-- User Account -->
             <li class="nav-item">
 
-                <?php if (isset($_SESSION['user_id'])): ?>
+                @auth
 
                     <!-- Logged-in User: Dropdown -->
                     <div class="dropdown">
@@ -103,14 +103,14 @@
 
                     </div>
 
-                <?php else: ?>
+                @else
 
                     <!-- Guest User: Redirect to Login -->
                     <a class="nav-link text-dark" href="{{ route('login') }}">
                         <i class="fa-solid fa-circle-user"></i>
                     </a>
 
-                <?php endif; ?>
+                @endauth
 
             </li>
 
