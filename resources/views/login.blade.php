@@ -16,8 +16,8 @@
       {{-- csrf token to prevent CSRF attacks --}}
       @csrf   
       <label for="email">Email</label>
-      <input id="email" name="email" type="text" required>
-       @error('email')
+      <input id="email" name="email" type="text" value="{{ old('email') }}" required>
+      @error('email')
           <div class="text-danger small">{{ $message }}</div>
       @enderror
 
@@ -29,13 +29,9 @@
 
       <button class="btn-login" type="submit" name="login">Login</button>
 
-      <div class="error">
-          <!-- Display login error message here -->
-      </div>
-
-      <div class="message">
-          <!-- Display success message here -->
-      </div>
+      @error('login')
+          <div class="text-danger small text-center p-2">{{ $message }}</div>
+      @enderror
 
       <div class="links" style="text-align: center;">
           <a href="forgot-password.php">Forgot Password?</a>

@@ -20,7 +20,11 @@ class AuthController extends Controller
             return redirect('/'); // redirect to home after successful login
         }
 
-        return redirect('/login'); // redirect to login page after failed login
+        // return redirect('/login'); // redirect to login page after failed login
+        // return back with error message if no account found or incorrect password
+        return back()->withErrors([
+            'login' => 'Invalid email or password.',
+        ])->onlyInput('email');
 
     }
 
