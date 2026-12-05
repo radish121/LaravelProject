@@ -30,7 +30,7 @@
       <button class="btn-login" type="submit" name="login">Login</button>
 
       @error('login')
-          <div class="text-danger small text-center p-2">{{ $message }}</div>
+          <div class="text-danger small text-center pt-2">{{ $message }}</div>
       @enderror
 
       <div class="links" style="text-align: center;">
