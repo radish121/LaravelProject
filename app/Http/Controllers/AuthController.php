@@ -8,13 +8,20 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    //
+
     public function login(Request $request){ // to receive request data from login form
-        $request->validate([
+        $incomingFields = $request->validate([
             'email' => 'required|email',
-            'password' => 'required|min:6',
-        ]);
-        return 'Hello from login controller';
+            'password' => 'required',
+        ]);   
+
+        if(Auth::attempt($incomingFields)){ // check if user exists in database{
+            $request->session()->regenerate(); // regenerate session to prevent session fixation attacks
+            return redirect('/'); // redirect to home after successful login
+        }
+
+        return redirect('/login'); // redirect to login page after failed login
+
     }
 
     public function signup(Request $request){ // to receive request data from register form

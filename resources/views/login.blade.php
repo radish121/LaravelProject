@@ -16,10 +16,16 @@
       {{-- csrf token to prevent CSRF attacks --}}
       @csrf   
       <label for="email">Email</label>
-      <input id="email" name="email" type="text" value="{{ old('email') }}" required>
+      <input id="email" name="email" type="text" required>
+       @error('email')
+          <div class="text-danger small">{{ $message }}</div>
+      @enderror
 
       <label for="password">Password</label>
-      <input id="password" name="password" type="password" >
+      <input id="password" name="password" type="password" required>
+       @error('password')
+          <div class="text-danger small">{{ $message }}</div>
+      @enderror
 
       <button class="btn-login" type="submit" name="login">Login</button>
 
