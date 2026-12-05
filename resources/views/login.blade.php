@@ -11,32 +11,35 @@
 
     <h2>Login</h2>
 
-    <form action="" method="POST">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="text" required>
+    <form action="/login" method="POST">
+      {{-- Laravel protects every POST, PUT, PATCH, and DELETE request with a hidden token --}}
+      {{-- csrf token to prevent CSRF attacks --}}
+      @csrf   
+      <label for="email">Email</label>
+      <input id="email" name="email" type="text" >
 
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" >
 
-        <button class="btn-login" type="submit" name="login">Login</button>
+      <button class="btn-login" type="submit" name="login">Login</button>
 
-        <div class="error">
-            <!-- Display login error message here -->
-        </div>
+      <div class="error">
+          <!-- Display login error message here -->
+      </div>
 
-        <div class="message">
-            <!-- Display success message here -->
-        </div>
+      <div class="message">
+          <!-- Display success message here -->
+      </div>
 
-        <div class="links" style="text-align: center;">
-            <a href="forgot-password.php">Forgot Password?</a>
+      <div class="links" style="text-align: center;">
+          <a href="forgot-password.php">Forgot Password?</a>
 
-            <br><br><br>
+          <br><br><br>
 
-            <p>Don't have an account?
-                <a href="{{ route('signup') }}">Sign up</a>
-            </p>
-        </div>
+          <p>Don't have an account?
+              <a href="{{ route('signup') }}">Sign up</a>
+          </p>
+      </div>
     </form>
   </div>
 

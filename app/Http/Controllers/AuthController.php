@@ -7,7 +7,12 @@ use Illuminate\Http\Request;
 class AuthController extends Controller
 {
     //
-    public function login(){
-        
+    public function login(Request $request){ // to receive request data from login form
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|min:6',
+        ]);
+        return 'Hello from login controller';
     }
+    
 }
