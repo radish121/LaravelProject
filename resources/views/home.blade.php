@@ -44,4 +44,54 @@
         </div>
     </section>
 
+     <!-- New This Semester Section -->
+    <section class="new-semester-section py-5">
+        <div class="container-fluid px-4 px-lg-5">
+
+            <!-- Section Heading -->
+            <div class="text-center mb-4">
+                <h2 class="section-title">NEW ARRIVALS</h2>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="row g-3">
+
+                <!-- Product 1 -->
+               @forelse($products as $product)
+                    <div class="col-6 col-md-3">
+                        {{-- <a href="{{ route('product.show', ['id' => $product->id]) }}" class="product-link"> --}}
+                        <a href="#" class="product-link">
+                            <div class="product-card">
+                                <div class="product-image">
+                                    <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
+                                </div>
+
+                                <div class="product-info">
+                                    <h6>{{ $product->name }}</h6>
+                                    <div class="product-price">
+                                        RM{{ $product->price }}
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                @empty
+                    <div class="col-12 text-center py-5">
+                        <p class="text-muted">No products available at the moment.</p>
+                    </div>
+                @endforelse
+            
+                
+
+            </div>
+
+            <!-- View All Button -->
+            <div class="text-center mt-4">
+                <a href="products.php" class="btn view-all-btn rounded-pill">
+                    View All
+                </a>
+            </div>
+
+        </div>
+    </section>
 @endsection

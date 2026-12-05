@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
+use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('home');
+    $products = Product::latest()->take(4)->get();  // get the latest 4 products from the db
+    return view('home', ['products' => $products]);
 })->name('home');
 
 // why setup route here? because we want to have a route for the login and register pages, 
@@ -25,8 +27,10 @@ Route::get('/signup', function () {
 
 Route::post('/signup', [AuthController::class, 'signup']);
 
+// route for logout
 Route::post('/logout', [AuthController::class, 'logout']);
 
 // Route::post('/create-product', [ProductController::class, 'createProduct']);
+
 
 
