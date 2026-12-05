@@ -8,7 +8,7 @@ Route::get('/', function () {
 })->name('home');
 
 // why setup route here? because we want to have a route for the login and register pages, 
-// so that we can use the route names in the navbar component.
+// so that we can use the route names for links
 
 // route for login
 Route::get('/login', function () {
@@ -23,3 +23,6 @@ Route::get('/signup', function () {
 })->name('signup');
 
 Route::post('/signup', [AuthController::class, 'signup']);
+
+Route::post('/logout', [AuthController::class, 'logout']);
+

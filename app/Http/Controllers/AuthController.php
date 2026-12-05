@@ -29,5 +29,10 @@ class AuthController extends Controller
         Auth::login($user); // log the user in after successful signup
         return redirect('/');
     }
+
+    public function logout(Request $request){
+        Auth::logout();
+        return redirect('/');
+    }
     
 }
