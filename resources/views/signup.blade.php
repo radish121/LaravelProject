@@ -11,19 +11,24 @@
 
         <h2>Sign Up</h2>
 
-        <form action="" method="post">
-          <label for="email" >Email</label>
-          <input type="text" id="email" name="email" required>
-      
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password" required>
-          
+        <form action="/signup" method="POST">
+            @csrf
+            <label for="email" >Email</label>
+            <input type="text" id="email" name="email" required>
+            @error('email')
+                <div class="text-danger small">{{ $message }}</div>
+            @enderror
+        
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+            
+            <label for="password_confirmation">Confirm Password</label>
+            <input type="password" id="password_confirmation" name="password_confirmation" required>
+            @error('password')
+                <div class="text-danger small">{{ $message }}</div>
+            @enderror
 
-          <label for="confirmPassword">Confirm Password</label>
-          <input type="password" id="confirmPassword" name="confirmPassword" required>
-          <div class="text-danger small" id="passwordError"></div>
-
-          <button class="btn-signup" type="submit">Sign Up</button>
+            <button class="btn-signup" type="submit">Sign Up</button>
         </form>
 
         <div class="links">

@@ -14,5 +14,13 @@ class AuthController extends Controller
         ]);
         return 'Hello from login controller';
     }
+
+    public function signup(Request $request){ // to receive request data from register form
+        $request->validate([
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:6|confirmed',
+        ]);
+        return 'Hello from signup controller';
+    }
     
 }

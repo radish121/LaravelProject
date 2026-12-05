@@ -17,13 +17,9 @@ Route::get('/login', function () {
 
 Route::post('/login', [AuthController::class, 'login']);
 
+// route for signup
 Route::get('/signup', function () {
     return view('signup');
 })->name('signup');
 
-// route for register page
-// Route::get('/register', function () {
-//     return view('register');
-// })->name('register');
-
-// Route::post('/login', loginController::class)->name('login.attempt');
+Route::post('/signup', [AuthController::class, 'signup']);
