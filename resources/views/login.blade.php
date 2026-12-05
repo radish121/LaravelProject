@@ -16,7 +16,7 @@
       {{-- csrf token to prevent CSRF attacks --}}
       @csrf   
       <label for="email">Email</label>
-      <input id="email" name="email" type="text" >
+      <input id="email" name="email" type="text" value="{{ old('email') }}" required>
 
       <label for="password">Password</label>
       <input id="password" name="password" type="password" >

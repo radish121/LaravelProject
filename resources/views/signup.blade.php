@@ -14,7 +14,7 @@
         <form action="/signup" method="POST">
             @csrf
             <label for="email" >Email</label>
-            <input type="text" id="email" name="email" required>
+            <input type="text" id="email" name="email" value="{{ old('email') }}" required>
             @error('email')
                 <div class="text-danger small">{{ $message }}</div>
             @enderror
