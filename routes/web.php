@@ -30,9 +30,23 @@ Route::post('/signup', [AuthController::class, 'signup']);
 // route for forgot password
 Route::get('/forgot-password', function () {
     return view('forgot-password');
-})->name('forgot-password');
+})->name('forgot.password');
 
 Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
+
+// route for reset password
+Route::post('/reset-password', [AuthController::class, 'resetPassword']);
+
+Route::get('/reset-password', function () {
+    if (!session()->has('reset_email')) {
+        return redirect()->route('forgot.password'); // redirect here if invalid reset session
+    }
+
+    return view('reset-password');
+})->name('reset.password');
+
+Route::get('/cancel-password-reset', [AuthController::class, 'cancelPasswordReset'])
+    ->name('cancel.password.reset');
 
 // route for logout
 Route::post('/logout', [AuthController::class, 'logout']);

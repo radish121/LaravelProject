@@ -44,19 +44,63 @@ class AuthController extends Controller
     // to handle forgot password request
     public function forgotPassword(Request $request){
         $incomingFields = $request->validate([
-            'email' => 'required|email|unique:users,email',
+            'email' => 'required|email',
         ]);
 
-        if(Auth::attempt($incomingFields)){ // check if user exists in database{
-            $request->session()->regenerate(); // regenerate session to prevent session fixation attacks
-            // return redirect('/'); // redirect to reset password page after successful login
+         // Check if email exists in database
+        $user = User::where('email', $incomingFields['email'])->first();
+
+        if (!$user) {
+            return back()->withErrors([
+                'email' => 'No account found with that email address.',
+            ])->onlyInput('email');
         }
 
-        // return redirect('/login'); // redirect to login page after failed login
-        // return back with error message if no account found
-        return back()->withErrors([
-            'email' => 'No account found with that email address.',
-        ])->onlyInput('email');
+        // Redirect to reset password page
+        $request->session()->put('reset_email', $user->email);
+
+        return redirect()->route('reset.password');
+    }
+
+    // to handle reset password request
+    public function resetPassword(Request $request) {
+    
+        $incomingFields = $request->validate([
+            'password' => 'required|confirmed|min:6',
+        ]);
+
+        // Retrieve email stored during forgot password
+        $email = session('reset_email');
+
+        // Find the user
+        $user = User::where('email', $email)->first();
+
+        // Check whether reset session is valid
+        if (!$user) {
+            return redirect()->route('forgot.password')
+                ->withErrors([
+                    'email' => 'Please try the password reset process again.',
+                ]);
+        }
+
+        // Update password
+        $user->update([
+            'password' => bcrypt($incomingFields['password']),
+        ]);
+
+        // Clear temporary reset email from session
+        $request->session()->forget('reset_email');
+
+        return redirect()->route('login')
+            ->with('success', 'Password successfully reset!');
+
+    }
+
+    public function cancelPasswordReset(Request $request) {
+
+        $request->session()->forget('reset_email');
+
+        return redirect()->route('login');
     }
 
     public function logout(Request $request){

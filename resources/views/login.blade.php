@@ -34,7 +34,7 @@
       @enderror
 
       <div class="links" style="text-align: center;">
-          <a href="{{ route('forgot-password') }}">Forgot Password?</a>
+          <a href="{{ route('forgot.password') }}">Forgot Password?</a>
 
           <br><br><br>
 
