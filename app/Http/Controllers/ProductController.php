@@ -29,6 +29,7 @@ class ProductController extends Controller
         Product::create($incomingFields);
 
         return redirect('/');
+        
         // return redirect()->back()->with('success', 'Product created successfully!');
     }
 }

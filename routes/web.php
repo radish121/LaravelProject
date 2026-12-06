@@ -10,7 +10,7 @@ Route::get('/', function () {
     return view('home', ['products' => $products]);
 })->name('home');
 
-// why setup route here? because we want to have a route for the login and register pages, 
+// why setup route here? because we want to have a route for links in blade templates, 
 // so that we can use the route names for links
 
 // route for login
