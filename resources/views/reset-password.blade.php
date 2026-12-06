@@ -3,7 +3,7 @@
 @section('title', 'Reset Password - UTHM MerchHub')
 
 @section('content')
-  @vite('resources/css/reset-password.css')
+  @vite('resources/css/auth.css')
   <div class="d-flex flex-grow-1 align-items-center justify-content-center">
     <div class="reset-container">
       <img src="{{ asset('images/lock-keyhole.svg')}}" alt="Mail" width="40" height="40">

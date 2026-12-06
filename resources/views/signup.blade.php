@@ -4,7 +4,7 @@
 
 @section('content')
 
-  @vite('resources/css/signup.css')
+  @vite('resources/css/auth.css')
 
   <div class="signup-container">
         <img src="images/user-pen.svg" alt="Sign Up" width="40" height="40">

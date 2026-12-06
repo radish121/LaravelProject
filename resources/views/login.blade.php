@@ -4,7 +4,7 @@
 
 @section('content')
 
-  @vite('resources/css/login.css')
+  @vite('resources/css/auth.css')
 
   <div class="login-container">
     <img src="{{ asset('images/log-in.svg')}}" alt="Login" width="40" height="40">
