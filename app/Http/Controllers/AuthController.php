@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -34,7 +35,7 @@ class AuthController extends Controller
             'password' => 'required|min:6|confirmed',
         ]);
 
-        $incomingFields['password'] = bcrypt($incomingFields['password']); // hash the password before saving to database
+        $incomingFields['password'] = Hash::make($incomingFields['password']); // hash the pass before saving to db
         $user = User::create($incomingFields); // create new user in the database
 
         return redirect()->route('login')
@@ -86,7 +87,7 @@ class AuthController extends Controller
 
         // Update password
         $user->update([
-            'password' => bcrypt($incomingFields['password']),
+            'password' => Hash::make($incomingFields['password']),
         ]);
 
         // Clear temporary reset email from session
