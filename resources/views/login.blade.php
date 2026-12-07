@@ -2,9 +2,12 @@
 
 @section('title', 'Login - UTHM MerchHub')
 
+@push('styles')
+  @vite('resources/css/auth.css')
+@endpush
+
 @section('content')
 
-  @vite('resources/css/auth.css')
 
   <div class="login-container">
     <img src="{{ asset('images/log-in.svg')}}" alt="Login" width="40" height="40">

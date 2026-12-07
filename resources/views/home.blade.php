@@ -2,10 +2,14 @@
 
 @section('title', 'Home - UTHM MerchHub')
 
+@push('styles')
+  @vite('resources/css/home.css')
+@endpush
+
 @section('content')
 
     {{-- Include the home.css file using Vite --}}
-    @vite('resources/css/home.css')
+    {{-- @vite('resources/css/home.css') --}}
     
     <section class="hero-section">
         <div class="container-fluid px-4 px-lg-5">

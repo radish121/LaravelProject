@@ -17,6 +17,8 @@
 
     <!-- Custom CSS -->
     @vite('resources/css/app.css')
+    {{-- load custom styles --}}
+    @stack('styles') 
     {{-- <link rel="stylesheet" href="{{ asset('css/app.css') }}"> --}}
 
     <!-- Google Fonts -->

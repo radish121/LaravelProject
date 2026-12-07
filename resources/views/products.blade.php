@@ -1,9 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Home - UTHM MerchHub')
+@section('title', 'Product Catalogue')
+
+
+@push('styles')
+  @vite('resources/css/products.css')
+@endpush
 
 @section('content')
-  @vite('resources/css/products.css')
+
    <!-- Title and count. Phones: icon buttons. Tablet and desktop: sort dropdown -->
   <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
     <div>
@@ -133,5 +138,43 @@
       
 
   </div>
+
+  <!-- Phones only: bottom sheet with category and sort -->
+<div class="offcanvas offcanvas-bottom" tabindex="-1" id="filterSheet" aria-labelledby="filterTitle"
+     style="height:auto;max-height:85vh">
+  <div class="offcanvas-header">
+    <h2 class="h5 offcanvas-title" id="filterTitle">Filter and sort</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <form method="get" action="products.html">
+      <p class="text-secondary small mb-2">Category</p>
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <input class="btn-check" type="radio" name="cat" id="cat-all" value="All" checked>
+        <label class="pill" for="cat-all">All</label>
+        <input class="btn-check" type="radio" name="cat" id="cat-stationery" value="Stationery">
+        <label class="pill" for="cat-stationery">Stationery</label>
+        <input class="btn-check" type="radio" name="cat" id="cat-apparel" value="Apparel">
+        <label class="pill" for="cat-apparel">Apparel</label>
+        <input class="btn-check" type="radio" name="cat" id="cat-drinkware" value="Drinkware">
+        <label class="pill" for="cat-drinkware">Drinkware</label>
+        <input class="btn-check" type="radio" name="cat" id="cat-bags" value="Bags">
+        <label class="pill" for="cat-bags">Bags</label>
+        <input class="btn-check" type="radio" name="cat" id="cat-accessories" value="Accessories">
+        <label class="pill" for="cat-accessories">Accessories</label>
+      </div>
+
+      <label for="sortSheet" class="text-secondary small mb-2 d-block">Sort by</label>
+      <select name="sort" id="sortSheet" class="form-select form-select-sm w-auto">
+        <option value="newest" selected>Newest</option>
+        <option value="price_asc">Price, low to high</option>
+        <option value="price_desc">Price, high to low</option>
+        <option value="name">Name, A to Z</option>
+      </select>
+
+      <button class="btn btn-brand w-100 mt-4" type="submit">Show results</button>
+    </form>
+  </div>
+</div>
 
 @endsection

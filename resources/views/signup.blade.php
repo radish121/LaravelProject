@@ -2,9 +2,13 @@
 
 @section('title', 'Signup - UTHM MerchHub')
 
+
+@push('styles')
+  @vite('resources/css/auth.css')
+@endpush
+
 @section('content')
 
-  @vite('resources/css/auth.css')
 
   <div class="signup-container">
         <img src="images/user-pen.svg" alt="Sign Up" width="40" height="40">

@@ -2,8 +2,11 @@
 
 @section('title', 'Forgot Password - UTHM MerchHub')
 
-@section('content')
+@push('styles')
   @vite('resources/css/auth.css')
+@endpush
+
+@section('content')
   <div class="d-flex flex-grow-1 align-items-center justify-content-center">
     <div class="forgot-container">
       <img src="{{ asset('images/mail.svg')}}" alt="Mail" width="40" height="40">
