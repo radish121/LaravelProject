@@ -28,7 +28,7 @@
                         Hoodies, mugs, tote bags and more, made for students and staff at UTHM. Browse the full range and order online.
                     </p>
 
-                    <a href="products.php" class="btn hero-btn rounded-pill">
+                    <a href="{{ route('product.catalogue')}}" class="btn hero-btn rounded-pill">
                         Shop Now
                     </a>
 
@@ -88,7 +88,7 @@
 
             <!-- View All Button -->
             <div class="text-center mt-4">
-                <a href="products.php" class="btn view-all-btn rounded-pill">
+                <a href="{{ route('product.catalogue')}}" class="btn view-all-btn rounded-pill">
                     View All
                 </a>
             </div>

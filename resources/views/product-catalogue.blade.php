@@ -17,8 +17,8 @@
         <span class="text-secondary">Showing 8 items</span>
       </div>
 
-      {{-- Phones only --}}
-      <div class="d-flex gap-2 d-md-none">
+      {{-- Phones and desktop --}}
+      <div class="d-flex gap-2 d-lg-none">
         <button class="icon-btn" type="button" data-bs-toggle="collapse" data-bs-target="#searchBar"
                 aria-expanded="false" aria-controls="searchBar" aria-label="Search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -29,8 +29,8 @@
         </button>
       </div>
 
-      {{-- Tablet and desktop only --}}
-      <form method="get" action="#" class="d-none d-md-flex align-items-center gap-2">
+      {{-- desktop only --}}
+      <form method="get" action="#" class="d-none d-lg-flex align-items-center gap-2">
         <label for="sortDesktop" class="text-secondary small mb-0">Sort by</label>
         <select name="sort" id="sortDesktop" class="form-select form-select-sm w-auto">
           <option value="newest" selected>Newest</option>
@@ -42,7 +42,7 @@
     </div>
 
     {{-- phones and tablet: search bar that opens under the title --}}
-    <div class="collapse d-md-none" id="searchBar">
+    <div class="collapse d-lg-none" id="searchBar">
       <form method="get" action="#" class="mb-3">
             <div class="input-group">
                 <input type="search" name="q" class="form-control"
@@ -64,7 +64,7 @@
     </div>
 
     {{-- desktop: search and category pills in one row --}}
-    <div class="d-none d-md-block mb-4">
+    <div class="d-none d-lg-block mb-4">
       <div class="row g-3 align-items-center">
         <div class="col-md-4">
           <form method="get" action="#">
