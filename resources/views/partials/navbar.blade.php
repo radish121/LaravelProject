@@ -52,7 +52,7 @@
             <!-- Shopping Cart -->
             <li class="nav-item">
                 <a class="nav-link text-dark" href="cart.php">
-                    <i class="fa-solid fa-bag-shopping"></i>
+                    <i class="fa-solid fa-bag-shopping fa-lg"></i>
                 </a>
             </li>
 
@@ -71,7 +71,7 @@
                         data-bs-toggle="dropdown"
                         aria-expanded="false">
 
-                            <i class="fa-solid fa-circle-user"></i>
+                            <i class="fa-solid fa-circle-user fa-lg" style="color: #A2BCDE"></i>
                         </a>
 
                         <ul class="dropdown-menu dropdown-menu-end">
@@ -110,7 +110,7 @@
 
                     <!-- Guest User: Redirect to Login -->
                     <a class="nav-link text-dark" href="{{ route('login') }}">
-                        <i class="fa-solid fa-circle-user"></i>
+                        <i class="fa-solid fa-circle-user fa-lg"></i>
                     </a>
 
                 @endauth
