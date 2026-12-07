@@ -25,6 +25,27 @@
     }
     
 
+
+    /* 4. Navbar */
+    /*
+    .navbar .nav-link {
+        border-radius: 999px;
+        padding: .45rem .9rem;
+        font-weight: 600;
+        color: #DDE3FF;
+    }
+
+    .navbar .nav-link:hover {
+        background: rgba(255, 255, 255, .12);
+        color: #fff;
+    }
+
+    .navbar .nav-link.active {
+        background: #fff;
+        color: var(--navy);
+    }
+    */
+
 </style>
 
 <nav class="navbar navbar-expand-lg shadow-sm px-3 px-lg-4">
@@ -130,7 +151,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link text-dark" href="#">Products</a>
+                    <a class="nav-link text-dark" href="{{ route('product.catalogue')}}">Products</a>
                 </li>
 
             </ul>
