@@ -89,11 +89,9 @@
         <div class="col-md-8">
           <nav class="pill-row justify-content-md-end" aria-label="Categories">
           <a class="pill active" href="#" aria-current="true">All</a>
-          <a class="pill" href="#">Stationery</a>
-          <a class="pill" href="#">Apparel</a>
-          <a class="pill" href="#">Drinkware</a>
-          <a class="pill" href="#">Bags</a>
-          <a class="pill" href="#">Accessories</a>
+          @foreach ($categories as $category)
+            <a class="pill" href="#">{{ $category->name }}</a>
+          @endforeach
           </nav>
         </div>
       </div>
