@@ -102,66 +102,25 @@
     {{-- PRODUCT GRID (dummy data). Each .col is one product card. --}}
     <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
 
-      <div class="col">
-        <a class="card product-card h-100" href="#">
-          <div class="product-image">
-            {{-- REPLACE image: public/images/products/hoodie.jpg --}}
-            <img src="{{ asset('images/placeholder.svg') }}"  alt="Batu Pahat Hoodie" loading="lazy">
-          </div>
-          <div>
-            <h3 class="card-title pt-3">Batu Pahat Hoodie</h3>
-            <p class="card-text text-secondary small mb-2">Heavy fleece</p>
-            <span class="price">RM 89.00</span>
-          </div>
-        </a>
-      </div>
-
+      @forelse ($products as $product)
+        <div class="col">
+          <a class="card product-card h-100" href="#">
+            <div class="product-image">
+              <img src="{{ asset('storage/' . $product->image) }}"  alt="{{ $product->name }}" loading="lazy">
+            </div>
+            <div>
+              <h3 class="card-title pt-3">{{ $product->name }}</h3>
+              <p class="card-text text-secondary small mb-2">{{ $product->short_desc }}</p>
+              <span class="price">RM{{ $product->price }}</span>
+            </div>
+          </a>
+        </div>
+      @empty
+        <div class="col-12 text-center py-5">
+          <p class="text-muted">No products available at the moment.</p>
+        </div>
+      @endforelse
       
-
-      <div class="col">
-        <a class="card product-card h-100" href="#">
-          {{-- <div class="product-image">
-              <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
-          </div> --}}
-          <div class="product-image">
-            {{-- REPLACE image: public/images/products/tumbler.jpg --}}
-            <img src="{{ asset('images/placeholder.svg') }}" alt="Steel Tumbler" loading="lazy">
-          </div>
-          <div>
-            <h3 class="card-title pt-3">Steel Tumbler</h3>
-            <p class="card-text text-secondary small mb-2">Keeps drinks cold</p>
-            <span class="price">RM 45.00</span>
-          </div>
-        </a>
-      </div>
-
-      <div class="col">
-        <a class="card product-card h-100" href="#">
-          <div class="product-image">
-            {{-- REPLACE image: public/images/products/notebook.jpg --}}
-            <img src="{{ asset('images/placeholder.svg') }}" alt="A5 Notebook" loading="lazy">
-          </div>
-          <div>
-            <h3 class="card-title pt-3">A5 Notebook</h3>
-            <p class="card-text text-secondary small mb-2">80 pages</p>
-            <span class="price">RM 12.00</span>
-          </div>
-        </a>
-      </div>
-
-      <div class="col">
-        <a class="card product-card h-100" href="#">
-          <div class="product-image">
-            {{-- REPLACE image: public/images/products/towel.jpg --}}
-            <img src="{{ asset('images/placeholder.svg') }}" alt="Campus Towel" loading="lazy">
-          </div>
-          <div>
-            <h3 class="card-title pt-3">Campus Towel</h3>
-            <p class="card-text text-secondary small mb-2">Quick dry</p>
-            <span class="price">RM 22.00</span>
-          </div>
-        </a>
-      </div>
 
     </div>
 

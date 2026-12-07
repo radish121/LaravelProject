@@ -11,7 +11,7 @@ export default defineConfig({
                 'resources/js/app.js',
                 'resources/css/home.css',
                 'resources/css/auth.css',
-                'resources/css/products.css'],
+                'resources/css/product-catalogue.css'],
             refresh: true,
             fonts: [
                 bunny('Instrument Sans', {

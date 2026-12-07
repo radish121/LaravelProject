@@ -165,7 +165,7 @@ button:focus-visible {
     }
 }
 
-.product-img {
+.product-image {
     background-color: #f0eeee;
     border-radius: 14px;
     aspect-ratio: 1 / 1;
@@ -189,6 +189,11 @@ button:focus-visible {
     transition: transform 0.3s ease;
     filter: drop-shadow(2px 2px 2px #7b7b7b9d);
 }
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
 
 .card-title {
   font-size: 16px;

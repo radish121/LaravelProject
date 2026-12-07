@@ -53,9 +53,9 @@ Route::post('/logout', [AuthController::class, 'logout']);
 
 // Route::post('/create-product', [ProductController::class, 'createProduct']);
 
-Route::get('/product-catalogue', function () {
-    return view('product-catalogue');
-})->name('product.catalogue');
+// route for product catalogue
+Route::get('/product-catalogue', [ProductController::class, 'index'])
+    ->name('product.catalogue');
 
 
 

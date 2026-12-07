@@ -7,6 +7,14 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
+
+    public function index()
+    {
+        $products = Product::latest()->get();
+
+        return view('product-catalogue', compact('products'));
+    }
+
     public function createProduct(Request $request){
         // validate incoming request data
         $incomingFields = $request->validate([
