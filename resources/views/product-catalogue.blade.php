@@ -109,8 +109,8 @@
               <img src="{{ asset('storage/' . $product->image) }}"  alt="{{ $product->name }}" loading="lazy">
             </div>
             <div>
-              <h3 class="card-title pt-3">{{ $product->name }}</h3>
-              <p class="card-text text-secondary small mb-2">{{ $product->short_desc }}</p>
+              <div class="h3 card-title pt-3">{{ $product->name }}</div>
+              <div class="text-secondary small mb-2">{{ $product->short_desc }}</div>
               <span class="price">RM{{ $product->price }}</span>
             </div>
           </a>
