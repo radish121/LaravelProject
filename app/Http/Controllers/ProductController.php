@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\Category;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -11,8 +12,9 @@ class ProductController extends Controller
     public function index()
     {
         $products = Product::latest()->get();
+        $categories = Category::all();
 
-        return view('product-catalogue', compact('products'));
+        return view('product-catalogue', compact('products', 'categories'));
     }
 
     public function createProduct(Request $request){
