@@ -30,14 +30,15 @@
       </div>
 
       {{-- desktop only --}}
-      <form method="get" action="#" class="d-none d-lg-flex align-items-center gap-2">
+      <form method="get" action="{{ route('product.catalogue') }}" class="d-none d-lg-flex align-items-center gap-2">
         <label for="sortDesktop" class="text-secondary small mb-0">Sort by</label>
-        <select name="sort" id="sortDesktop" class="form-select form-select-sm w-auto">
-          <option value="newest" selected>Newest</option>
-          <option value="price_asc">Price, low to high</option>
-          <option value="price_desc">Price, high to low</option>
-          <option value="name">Name, A to Z</option>
+        <input type="hidden" name="cat" value="{{ $cat }}">
+        <select name="sort" id="sortDesktop" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+          @foreach ($sorts as $value => $label)
+            <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
+          @endforeach
         </select>
+        <noscript><button class="btn btn-sm btn-outline-navy" type="submit">Apply</button></noscript>
       </form>
     </div>
 
@@ -89,14 +90,14 @@
         <div class="col-md-8">
           <nav class="pill-row justify-content-md-end" aria-label="Categories">
             <a class="pill {{ $cat === 'All' ? 'active' : '' }}"
-              href="{{ route('product.catalogue') }}"
+              href="{{ route('product.catalogue', array_filter(['sort' => $sort !== 'newest' ? $sort : null])) }}"
               @if ($cat === 'All') aria-current="true" @endif>All</a>
 
-            @foreach ($categories as $category)
-              <a class="pill {{ $cat === $category->name ? 'active' : '' }}"
-                href="{{ route('product.catalogue', ['cat' => $category->name]) }}"
-                @if ($cat === $category->name) aria-current="true" @endif>{{ $category->name }}</a>
-            @endforeach
+              @foreach ($categories as $category)
+                <a class="pill {{ $cat === $category->name ? 'active' : '' }}"
+                  href="{{ route('product.catalogue', array_filter(['cat'  => $category->name, 'sort' => $sort !== 'newest' ? $sort : null,])) }}"
+                  @if ($cat === $category->name) aria-current="true" @endif>{{ $category->name }}</a>
+              @endforeach
           </nav>
         </div>
       </div>
@@ -158,10 +159,9 @@
           </label>
 
           <select name="sort" id="sortSheet" class="form-select form-select-sm w-auto">
-              <option value="newest">Newest</option>
-              <option value="price_asc">Price, low to high</option>
-              <option value="price_desc">Price, high to low</option>
-              <option value="name">Name, A to Z</option>
+            @foreach ($sorts as $value => $label)
+              <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
+            @endforeach
           </select>
 
           <button class="btn btn-brand w-100 mt-4" type="submit"
