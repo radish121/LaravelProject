@@ -14,7 +14,7 @@
     <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
       <div>
         <h2 class="mb-0">All products</h2>
-        <span class="text-secondary">Showing 5 items</span>
+        <span class="text-secondary">Showing {{ $productCount }} items</span>
       </div>
 
       {{-- Phones and desktop --}}
