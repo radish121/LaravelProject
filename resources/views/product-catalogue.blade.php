@@ -43,7 +43,8 @@
     </div>
 
     {{-- phones and tablet: search bar that opens under the title --}}
-    <div class="collapse d-lg-none" id="searchBar">
+    {{-- <div class="collapse d-lg-none" id="searchBar"> --}}
+    <div class="collapse d-lg-none {{ $q !== '' ? 'show' : '' }}" id="searchBar">
       <form method="get" action="#" class="mb-3">
             <div class="input-group">
                 <input type="search" name="q" class="form-control"
@@ -68,24 +69,16 @@
     <div class="d-none d-lg-block mb-4">
       <div class="row g-3 align-items-center">
         <div class="col-md-4">
-          <form method="get" action="#">
+          <form method="get" action="{{ route('product-catalogue.index') }}">
+            <input type="hidden" name="cat" value="{{ $cat }}">
+            <input type="hidden" name="sort" value="{{ $sort }}">
             <div class="input-group">
-                <input type="search" name="q" class="form-control"
-                      maxlength="50"
-                      placeholder="Search for products..."
-                      aria-label="Search products">
-
-                <button class="btn btn-search px-3 py-2"
-                        type="submit" aria-label="Search">
-                    <svg width="20" height="20" viewBox="0 0 24 24"
-                        fill="none" stroke="#000000" stroke-width="2"
-                        stroke-linecap="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="7"/>
-                        <path d="m20 20-3.5-3.5"/>
-                    </svg>
-                </button>
+              <input type="search" name="q" class="form-control" maxlength="50" value="{{ $q }}"
+                    placeholder="Search for products..." aria-label="Search products">
+              <button class="btn btn-outline-navy px-3 py-2" type="submit" aria-label="Search">...</button>
             </div>
-        </form>
+          </form>
+          
         </div>
         <div class="col-md-8">
           <nav class="pill-row justify-content-md-end" aria-label="Categories">
