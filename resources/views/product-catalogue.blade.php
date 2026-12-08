@@ -15,12 +15,25 @@
       <div>
         <h2 class="mb-0">{{ $cat === 'All' ? 'All products' : $cat }}</h2>
         <span class="text-secondary">Showing {{ $products->count() }} {{ $products->count() === 1 ? 'item' : 'items' }}</span>
+        {{-- <span class="text-secondary">
+          Showing {{ $products->count() }} {{ $products->count() === 1 ? 'item' : 'items' }}
+          @if ($q !== '') for “{{ $q }}” @endif --}}
+        {{-- </span> --}}
+        {{-- <a class="" href="{{ route('product.catalogue') }}">Clear filters</a> --}}
+        @if ($cat !== 'All' || $q !== '' || $sort !== 'newest')
+         <span class="">·</span>
+          <a href="{{ route('product.catalogue') }}" class="text-decoration-none" style="font-weight: 600; color: #364457;">
+              Clear filters
+          </a>
+          
+        @endif
       </div>
+      
 
       {{-- Phones and desktop --}}
       <div class="d-flex gap-2 d-lg-none">
         <button class="icon-btn" type="button" data-bs-toggle="collapse" data-bs-target="#searchBar"
-                aria-expanded="false" aria-controls="searchBar" aria-label="Search">
+                aria-expanded="{{ $q !== '' ? 'true' : 'false' }}" aria-controls="searchBar" aria-label="Search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
         <button class="icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterSheet"
@@ -33,6 +46,7 @@
       <form method="get" action="{{ route('product.catalogue') }}" class="d-none d-lg-flex align-items-center gap-2">
         <label for="sortDesktop" class="text-secondary small mb-0">Sort by</label>
         <input type="hidden" name="cat" value="{{ $cat }}">
+        <input type="hidden" name="q" value="{{ $q }}">
         <select name="sort" id="sortDesktop" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
           @foreach ($sorts as $value => $label)
             <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
@@ -48,9 +62,9 @@
       <form method="get" action="#" class="mb-3">
             <div class="input-group">
                 <input type="search" name="q" class="form-control"
-                      maxlength="50"
+                      maxlength="50"  value="{{ $q }}"
                       placeholder="Search for products..."
-                      aria-label="Search products">
+                      aria-label="Search products" >
 
                 <button class="btn btn-search px-3 py-2"
                         type="submit" aria-label="Search">
@@ -69,13 +83,20 @@
     <div class="d-none d-lg-block mb-4">
       <div class="row g-3 align-items-center">
         <div class="col-md-4">
-          <form method="get" action="{{ route('product-catalogue.index') }}">
+          <form method="get" action="{{ route('product.catalogue') }}">
             <input type="hidden" name="cat" value="{{ $cat }}">
             <input type="hidden" name="sort" value="{{ $sort }}">
             <div class="input-group">
               <input type="search" name="q" class="form-control" maxlength="50" value="{{ $q }}"
                     placeholder="Search for products..." aria-label="Search products">
-              <button class="btn btn-outline-navy px-3 py-2" type="submit" aria-label="Search">...</button>
+              <button class="btn btn-search px-3 py-2 px-3 py-2" type="submit" aria-label="Search">
+                <svg width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="#000000" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-3.5-3.5"/>
+                    </svg>
+              </button>
             </div>
           </form>
           
@@ -88,7 +109,7 @@
 
               @foreach ($categories as $category)
                 <a class="pill {{ $cat === $category->name ? 'active' : '' }}"
-                  href="{{ route('product.catalogue', array_filter(['cat'  => $category->name, 'sort' => $sort !== 'newest' ? $sort : null,])) }}"
+                  href="{{ route('product.catalogue', array_filter(['cat'  => $category->name, 'q'    => $q !== '' ? $q : null, 'sort' => $sort !== 'newest' ? $sort : null,])) }}"
                   @if ($cat === $category->name) aria-current="true" @endif>{{ $category->name }}</a>
               @endforeach
           </nav>
@@ -128,8 +149,8 @@
       </div>
       <div class="offcanvas-body">
         <form method="GET" action="{{ route('product.catalogue') }}">
+          <input type="hidden" name="q" value="{{ $q }}">
           <p class="text-secondary small mb-2">Category</p>
-
           <div class="d-flex flex-wrap gap-2 mb-4">
               <input class="btn-check" type="radio" name="cat"
                     id="cat-all" value="All" @checked($cat === 'All')>
