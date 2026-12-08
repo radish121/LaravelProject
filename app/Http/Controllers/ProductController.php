@@ -13,8 +13,9 @@ class ProductController extends Controller
     {
         $products = Product::latest()->get();
         $categories = Category::all();
+        $productCount = Product::count();
 
-        return view('product-catalogue', compact('products', 'categories'));
+        return view('product-catalogue', compact('products', 'categories', 'productCount'));
     }
 
     public function createProduct(Request $request){
