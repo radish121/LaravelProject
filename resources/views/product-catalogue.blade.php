@@ -13,8 +13,8 @@
     {{-- Title and count. Phones: icon buttons. Tablet and desktop: sort dropdown --}}
     <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
       <div>
-        <h2 class="mb-0">All products</h2>
-        <span class="text-secondary">Showing {{ $productCount }} items</span>
+        <h2 class="mb-0">{{ $cat === 'All' ? 'All products' : $cat }}</h2>
+        <span class="text-secondary">Showing {{ $products->count() }} {{ $products->count() === 1 ? 'item' : 'items' }}</span>
       </div>
 
       {{-- Phones and desktop --}}
@@ -88,39 +88,42 @@
         </div>
         <div class="col-md-8">
           <nav class="pill-row justify-content-md-end" aria-label="Categories">
-          <a class="pill active" href="#" aria-current="true">All</a>
-          @foreach ($categories as $category)
-            <a class="pill" href="#">{{ $category->name }}</a>
-          @endforeach
+            <a class="pill {{ $cat === 'All' ? 'active' : '' }}"
+              href="{{ route('product.catalogue') }}"
+              @if ($cat === 'All') aria-current="true" @endif>All</a>
+
+            @foreach ($categories as $category)
+              <a class="pill {{ $cat === $category->name ? 'active' : '' }}"
+                href="{{ route('product.catalogue', ['cat' => $category->name]) }}"
+                @if ($cat === $category->name) aria-current="true" @endif>{{ $category->name }}</a>
+            @endforeach
           </nav>
         </div>
       </div>
     </div>
-
-    {{-- PRODUCT GRID (dummy data). Each .col is one product card. --}}
-    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
-
-      @forelse ($products as $product)
-        <div class="col">
-          <a class="card product-card h-100" href="#">
-            <div class="product-image">
-              <img src="{{ asset('storage/' . $product->image) }}"  alt="{{ $product->name }}" loading="lazy">
+    
+    @if ($products->isEmpty())
+      <div class="text-center py-5 w-100">
+          <div class="text-muted">No products available at the moment.</div>
+      </div>
+    @else
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
+        @foreach ($products as $product)
+            <div class="col">
+                <a class="card product-card h-100" href="#">
+                    <div class="product-image">
+                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" loading="lazy">
+                    </div>
+                    <div>
+                        <div class="h3 card-title pt-3">{{ $product->name }}</div>
+                        <div class="text-secondary small mb-2">{{ $product->short_desc }}</div>
+                        <span class="price">RM{{ number_format($product->price, 2) }}</span>
+                    </div>
+                </a>
             </div>
-            <div>
-              <div class="h3 card-title pt-3">{{ $product->name }}</div>
-              <div class="text-secondary small mb-2">{{ $product->short_desc }}</div>
-              <span class="price">RM{{ $product->price }}</span>
-            </div>
-          </a>
-        </div>
-      @empty
-        <div class="col-12 text-center py-5">
-          <p class="text-muted">No products available at the moment.</p>
-        </div>
-      @endforelse
-      
-
-    </div>
+        @endforeach
+      </div>
+    @endif
 
     {{-- Phones only: bottom sheet with category and sort --}}
     <div class="offcanvas offcanvas-bottom" tabindex="-1" id="filterSheet" aria-labelledby="filterTitle"
@@ -130,32 +133,41 @@
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
       </div>
       <div class="offcanvas-body">
-        <form method="get" action="#">
+        <form method="GET" action="{{ route('product.catalogue') }}">
           <p class="text-secondary small mb-2">Category</p>
+
           <div class="d-flex flex-wrap gap-2 mb-4">
-          <input class="btn-check" type="radio" name="cat" id="cat-0" value="All" checked>
-          <label class="pill" for="cat-0">All</label>
-          <input class="btn-check" type="radio" name="cat" id="cat-1" value="Stationery">
-          <label class="pill" for="cat-1">Stationery</label>
-          <input class="btn-check" type="radio" name="cat" id="cat-2" value="Apparel">
-          <label class="pill" for="cat-2">Apparel</label>
-          <input class="btn-check" type="radio" name="cat" id="cat-3" value="Drinkware">
-          <label class="pill" for="cat-3">Drinkware</label>
-          <input class="btn-check" type="radio" name="cat" id="cat-4" value="Bags">
-          <label class="pill" for="cat-4">Bags</label>
-          <input class="btn-check" type="radio" name="cat" id="cat-5" value="Accessories">
-          <label class="pill" for="cat-5">Accessories</label>
+              <input class="btn-check" type="radio" name="cat"
+                    id="cat-all" value="All" @checked($cat === 'All')>
+              <label class="pill" for="cat-all">All</label>
+
+              @foreach ($categories as $category)
+                  <input class="btn-check" type="radio" name="cat"
+                        id="cat-{{ $category->id }}"
+                        value="{{ $category->name }}"
+                        @checked($cat === $category->name)>
+
+                  <label class="pill" for="cat-{{ $category->id }}">
+                      {{ $category->name }}
+                  </label>
+              @endforeach
           </div>
 
-          <label for="sortSheet" class="text-secondary small mb-2 d-block">Sort by</label>
+          <label for="sortSheet" class="text-secondary small mb-2 d-block">
+              Sort by
+          </label>
+
           <select name="sort" id="sortSheet" class="form-select form-select-sm w-auto">
-            <option value="newest" selected>Newest</option>
-          <option value="price_asc">Price, low to high</option>
-          <option value="price_desc">Price, high to low</option>
-          <option value="name">Name, A to Z</option>
+              <option value="newest">Newest</option>
+              <option value="price_asc">Price, low to high</option>
+              <option value="price_desc">Price, high to low</option>
+              <option value="name">Name, A to Z</option>
           </select>
 
-          <button class="btn btn-brand w-100 mt-4" type="submit">Show results</button>
+          <button class="btn btn-brand w-100 mt-4" type="submit"
+                  data-bs-dismiss="offcanvas">
+              Show results
+          </button>
         </form>
       </div>
     </div>

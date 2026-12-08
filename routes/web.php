@@ -6,7 +6,7 @@ use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    $products = Product::latest()->take(4)->get();  // get the latest 4 products from the db
+    $products = Product::latest()->take(4)->orderByDesc('id')->get();  // get the latest 4 products from the db
     return view('home', ['products' => $products]);
 })->name('home');
 
