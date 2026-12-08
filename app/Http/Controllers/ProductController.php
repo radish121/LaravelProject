@@ -20,13 +20,37 @@ class ProductController extends Controller
             $cat = 'All';
         }
 
+        // all type of sorts available
+        $sorts = [
+            'newest'     => 'Newest',
+            'price_asc'  => 'Price, low to high',
+            'price_desc' => 'Price, high to low',
+            'name'       => 'Name, A to Z',
+        ];
+
+        // default sort when first loading the site
+        $sort = (string) $request->query('sort', 'newest');
+
+        // if the sort doesnt exist, default to newest
+        if (! array_key_exists($sort, $sorts)) {
+            $sort = 'newest';
+        }
+
+        // set the sorting column and direction based on the selected option.
+        [$column, $direction] = match ($sort) {
+            'price_asc'  => ['price', 'asc'],
+            'price_desc' => ['price', 'desc'],
+            'name'       => ['name', 'asc'],
+            default      => ['id', 'desc'],
+        };
+
         $products = Product::query()
             ->when($cat !== 'All', fn ($query) => $query->whereHas('category', fn ($c) => $c->where('name', $cat)))
-            ->orderByDesc('id')
+            ->orderBy($column, $direction)
             ->get();
         
-
-        return view('product-catalogue', compact('categories', 'cat', 'products'));
+        // return to view for use in blade.php
+        return view('product-catalogue', compact('categories', 'cat', 'sorts', 'sort', 'products')); 
     }
 
     public function createProduct(Request $request){
