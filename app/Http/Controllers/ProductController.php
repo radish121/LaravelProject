@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
 use App\Models\Category;
+use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
@@ -44,13 +45,34 @@ class ProductController extends Controller
             default      => ['id', 'desc'],
         };
 
-        $products = Product::query()
-            ->when($cat !== 'All', fn ($query) => $query->whereHas('category', fn ($c) => $c->where('name', $cat)))
-            ->orderBy($column, $direction)
-            ->get();
+        // trim spaces and cap the length
+        $q = Str::limit(trim((string) $request->query('q', '')), 50, '');
+
+        // escape % and _ so a user can't use them as wildcards (behave like normal characters)
+        $like = '%' . addcslashes($q, '%_\\') . '%';
+
+        $products = Product::query();
+
+        // filter by category
+        if ($cat !== 'All') {
+            $products->whereHas('category', function ($query) use ($cat) {
+                $query->where('name', $cat);
+            });
+        }
+
+        // search by product name or description
+        if ($q !== '') {
+            $products->where(function ($query) use ($like) {
+                $query->where('name', 'like', $like)
+                    ->orWhere('short_desc', 'like', $like);
+            });
+        }
+
+        // apply sorting
+        $products = $products->orderBy($column, $direction)->get();
         
         // return to view for use in blade.php
-        return view('product-catalogue', compact('categories', 'cat', 'sorts', 'sort', 'products')); 
+        return view('product-catalogue', compact('categories', 'cat', 'sorts', 'sort', 'q', 'products')); 
     }
 
     public function createProduct(Request $request){
