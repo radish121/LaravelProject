@@ -15,5 +15,10 @@ class Product extends Model
         'material',
         'category_id',
     ];
-    // public function category() {}
+
+    // define relationship to category model (one product belongs to one category)
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }
