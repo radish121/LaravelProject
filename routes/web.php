@@ -39,7 +39,8 @@ Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 
 Route::get('/reset-password', function () {
     if (!session()->has('reset_email')) {
-        return redirect()->route('forgot.password'); // redirect here if invalid reset session
+        return redirect()->route('forgot.password')
+        ->withErrors(['email' => 'Please enter your email first to reset your password.']);
     }
 
     return view('reset-password');
