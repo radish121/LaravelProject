@@ -66,13 +66,16 @@ class AuthController extends Controller
 
     // to handle reset password request
     public function resetPassword(Request $request) {
+        // Retrieve email stored during forgot password, if not exist, direct back to forgot pass page
+        $email = session('reset_email');
+        if (! $email) {
+            return redirect()->route('forgot.password')
+            ->withErrors(['email' => 'Please enter your email first to reset your password.']);
+        }
     
         $incomingFields = $request->validate([
             'password' => 'required|confirmed|min:6',
         ]);
-
-        // Retrieve email stored during forgot password
-        $email = session('reset_email');
 
         // Find the user
         $user = User::where('email', $email)->first();
