@@ -16,10 +16,8 @@
       <p class="eyebrow mb-1">Account</p>
       <h2 class="mb-0">My profile</h2>
     </div>
-    {{-- Later: href="{{ route('profile.edit') }}" --}}
-    <a class="edit-btn" href="#">
+    <a class="edit-btn" href="{{ route('profile.edit') }}">
       <i class="fa-regular fa-pen-to-square"></i>
-      {{-- <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> --}}
       Edit profile
     </a>
   </div>
@@ -45,12 +43,12 @@
     <dl class="profile-body mb-0">
 
       <div class="row profile-row align-items-center">
-        <dt class="col-sm-3 profile-label">Full name</dt>
+        <dt class="col-sm-3 profile-label mb-1">Full name</dt>
         <dd class="col-sm-9 profile-value">
           @if ($user->name) 
             {{ $user->name }}
           @else 
-            <a class="add-link" href="#">
+            <a class="add-link" href="{{ route('profile.edit')}}">
               <span class="add-icon">
                   <i class="fa-solid fa-plus"></i>
               </span>
@@ -61,13 +59,12 @@
       </div>
 
       <div class="row profile-row align-items-center">
-        <dt class="col-sm-3 profile-label">Phone number</dt>
+        <dt class="col-sm-3 profile-label mb-1">Phone number</dt>
         <dd class="col-sm-9 profile-value">
           @if  ($user->phone)
             {{ $user->phone}}
           @else
-          {{-- Later: @if ($user->phone) {{ $user->phone }} @else (the link below) @endif --}}
-            <a class="add-link" href="#">
+            <a class="add-link" href="{{ route('profile.edit')}}">
               <span class="add-icon">
                   <i class="fa-solid fa-plus"></i>
               </span>
@@ -78,13 +75,12 @@
       </div>
 
       <div class="row profile-row align-items-center">
-        <dt class="col-sm-3 profile-label">Address</dt>
-        {{-- Later: {{ $user->address }} --}}
+        <dt class="col-sm-3 profile-label mb-1">Address</dt>
         <dd class="col-sm-9 profile-value">
            @if ($user->address) 
               {{ $user->address }}
             @else 
-              <a class="add-link" href="#">
+              <a class="add-link" href="{{ route('profile.edit')}}">
                 <span class="add-icon">
                     <i class="fa-solid fa-plus"></i>
                 </span>

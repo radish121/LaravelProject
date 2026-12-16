@@ -153,7 +153,7 @@ h2 {
 }
 
 .add-link:hover {
-    opacity: 0.6;
+    opacity: 0.8;
 }
 
 .add-icon {
@@ -213,4 +213,42 @@ a:focus-visible {
     }
 
  
+}
+
+/* Edit profile css */
+
+.profile-input::placeholder {
+    color: var(--bs-secondary-color);
+    font-size: 14px;
+    opacity: .8;
+}
+
+.save-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border: 2px solid var(--blue);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--bs-body-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.save-btn:hover {
+  background-color: var(--light-blue);
+   
+}
+
+.cancel-btn {
+    color: var(--bs-secondary-color);
+    text-decoration: none;
+    font-weight: 600;
+    
+}
+
+.cancel-btn:hover, .cancel-btn:active {
+    opacity: .8;
 }
