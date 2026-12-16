@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProfileController;
 use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 
@@ -51,6 +52,14 @@ Route::get('/cancel-password-reset', [AuthController::class, 'cancelPasswordRese
 
 // route for logout
 Route::post('/logout', [AuthController::class, 'logout']);
+
+// return the view only for authenticated users
+// prevent access to profile routes if user is not logged in (middleware)
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'profile'])->name('profile');
+    // Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    // Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+});
 
 // Route::post('/create-product', [ProductController::class, 'createProduct']);
 

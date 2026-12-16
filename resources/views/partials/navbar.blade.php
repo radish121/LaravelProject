@@ -98,7 +98,7 @@
                         <ul class="dropdown-menu dropdown-menu-end">
 
                             <li>
-                                <a class="dropdown-item" href="profile.php">
+                                <a class="dropdown-item" href="{{ route('profile') }}">
                                     <i class="fa-solid fa-user me-2"></i>
                                     My Profile
                                 </a>
