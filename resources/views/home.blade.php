@@ -56,23 +56,16 @@
 
             <!-- Product Grid -->
             <div class="row g-3">
-
-                <!-- Product 1 -->
                @forelse($products as $product)
                     <div class="col-6 col-md-3">
-                        {{-- <a href="{{ route('product.show', ['id' => $product->id]) }}" class="product-link"> --}}
-                        <a href="#" class="product-link">
-                            <div class="product-card">
-                                <div class="product-image">
-                                    <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
-                                </div>
-
-                                <div class="product-info">
-                                    <h6>{{ $product->name }}</h6>
-                                    <div class="product-price">
-                                        RM{{ $product->price }}
-                                    </div>
-                                </div>
+                        <a class="card product-card h-100" href="#">
+                            <div class="product-image">
+                                <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" loading="lazy">
+                            </div>
+                            <div>
+                                <div class="h3 card-title pt-3">{{ $product->name }}</div>
+                                <div class="text-secondary small mb-2">{{ $product->short_desc }}</div>
+                                <span class="price">RM{{ number_format($product->price, 2) }}</span>
                             </div>
                         </a>
                     </div>
