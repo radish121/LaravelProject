@@ -68,10 +68,6 @@ h2 {
     color: var(--red);
 }
 
-.cat:hover,
-.product-card:hover {
-}
-
 .product-card {
     color: inherit;
     border: none;
