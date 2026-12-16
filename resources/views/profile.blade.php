@@ -45,7 +45,7 @@
     <dl class="profile-body mb-0">
 
       <div class="row profile-row align-items-center">
-        <dt class="col-sm-3 profile-label">Full name</dt>
+        <dt class="col-sm-3 profile-label mb-1">Full name</dt>
         <dd class="col-sm-9 profile-value">
           @if ($user->name) 
             {{ $user->name }}
@@ -61,12 +61,11 @@
       </div>
 
       <div class="row profile-row align-items-center">
-        <dt class="col-sm-3 profile-label">Phone number</dt>
+        <dt class="col-sm-3 profile-label mb-1">Phone number</dt>
         <dd class="col-sm-9 profile-value">
           @if  ($user->phone)
             {{ $user->phone}}
           @else
-          {{-- Later: @if ($user->phone) {{ $user->phone }} @else (the link below) @endif --}}
             <a class="add-link" href="#">
               <span class="add-icon">
                   <i class="fa-solid fa-plus"></i>
@@ -78,8 +77,7 @@
       </div>
 
       <div class="row profile-row align-items-center">
-        <dt class="col-sm-3 profile-label">Address</dt>
-        {{-- Later: {{ $user->address }} --}}
+        <dt class="col-sm-3 profile-label mb-1">Address</dt>
         <dd class="col-sm-9 profile-value">
            @if ($user->address) 
               {{ $user->address }}
