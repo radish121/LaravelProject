@@ -25,7 +25,7 @@
 
 
                     <p class="hero-description">
-                        Hoodies, mugs, tote bags and more, made for students and staff at UTHM. Browse the full range and order online.
+                        Keychain, mugs, tote bags and more, made for students and staff at UTHM. Browse the full range and order online.
                     </p>
 
                     <a href="{{ route('product.catalogue')}}" class="btn hero-btn rounded-pill">
