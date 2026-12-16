@@ -14,9 +14,9 @@ class ProfileController extends Controller
     }
 
     // Display edit profile page
-    public function edit()
+    public function edit(Request $request)
     {
-        // return view('profile.edit');
+        return view('profile-edit', ['user' => $request->user()]);
     }
 
     // Update profile

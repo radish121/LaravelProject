@@ -16,10 +16,8 @@
       <p class="eyebrow mb-1">Account</p>
       <h2 class="mb-0">My profile</h2>
     </div>
-    {{-- Later: href="{{ route('profile.edit') }}" --}}
-    <a class="edit-btn" href="#">
+    <a class="edit-btn" href="{{ route('profile.edit') }}">
       <i class="fa-regular fa-pen-to-square"></i>
-      {{-- <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> --}}
       Edit profile
     </a>
   </div>
