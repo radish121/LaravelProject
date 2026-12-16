@@ -11,7 +11,7 @@
 <div class="profile-wrap py-5 px-4">
   <form action="{{ route('profile.update') }}" method="POST">
     @csrf
-    @method('PUT')
+    @method('PATCH')
 
     {{-- Page heading and edit button --}}
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
@@ -19,7 +19,7 @@
         <p class="eyebrow mb-1">Account</p>
         <h2 class="mb-0">My profile</h2>
       </div>
-      <div class="d-flex align-items-center gap-3 gap-sm-4">
+      <div class="d-flex align-items-center gap-2 gap-sm-4">
           <a href="{{ route('profile') }}" class="cancel-btn ">Cancel</a>
 
           <button type="submit" class="save-btn">Save</button>
@@ -49,22 +49,30 @@
         <div class="row profile-row align-items-center">
           <dt class="col-sm-3 profile-label mb-1">Full name</dt>
           <dd class="col-sm-9 profile-value">
-            <input type="text"name="name" class="form-control profile-input" value="{{ old('name', $user->name) }}" placeholder="Add a name">
+            <input type="text"name="name" class="form-control profile-input" value="{{ old('name', $user->name) }}" placeholder="Add a name" required>
+            @error('name')
+              <div class="text-danger small">{{ $message }}</div>
+            @enderror
           </dd>
         </div>
 
         <div class="row profile-row align-items-center">
           <dt class="col-sm-3 profile-label mb-1">Phone number</dt>
           <dd class="col-sm-9 profile-value">
-            <input type="text"name="phone" class="form-control profile-input" value="{{ old('phone', $user->phone) }}" placeholder="Add a phone">
-            
+            <input type="text"name="phone" class="form-control profile-input" value="{{ old('phone', $user->phone) }}" placeholder="Add a phone" required>
+            @error('phone')
+              <div class="text-danger small">{{ $message }}</div>
+            @enderror
           </dd>
         </div>
 
         <div class="row profile-row align-items-center">
           <dt class="col-sm-3 profile-label mb-1">Address</dt>
           <dd class="col-sm-9 profile-value">
-            <input type="text"name="address" class="form-control profile-input" value="{{ old('address', $user->address) }}" placeholder="Add an address">
+            <input type="text"name="address" class="form-control profile-input" value="{{ old('address', $user->address) }}" placeholder="Add an address" required>
+            @error('address')
+              <div class="text-danger small">{{ $message }}</div>
+            @enderror
           </dd>
         </div>
 

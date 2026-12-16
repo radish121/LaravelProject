@@ -245,4 +245,10 @@ a:focus-visible {
 .cancel-btn {
     color: var(--bs-secondary-color);
     text-decoration: none;
+    font-weight: 600;
+    
+}
+
+.cancel-btn:hover, .cancel-btn:active {
+    opacity: .8;
 }

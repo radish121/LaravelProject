@@ -48,7 +48,7 @@
           @if ($user->name) 
             {{ $user->name }}
           @else 
-            <a class="add-link" href="#">
+            <a class="add-link" href="{{ route('profile.edit')}}">
               <span class="add-icon">
                   <i class="fa-solid fa-plus"></i>
               </span>
@@ -64,7 +64,7 @@
           @if  ($user->phone)
             {{ $user->phone}}
           @else
-            <a class="add-link" href="#">
+            <a class="add-link" href="{{ route('profile.edit')}}">
               <span class="add-icon">
                   <i class="fa-solid fa-plus"></i>
               </span>
@@ -80,7 +80,7 @@
            @if ($user->address) 
               {{ $user->address }}
             @else 
-              <a class="add-link" href="#">
+              <a class="add-link" href="{{ route('profile.edit')}}">
                 <span class="add-icon">
                     <i class="fa-solid fa-plus"></i>
                 </span>
