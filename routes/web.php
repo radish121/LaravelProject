@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Product;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -14,12 +15,12 @@ Route::get('/', function () {
 // why setup route here? because we want to have a route for links in blade templates, 
 // so that we can use the route names for links
 
-// route for login
+// route for login (limit to 5 attempts per minute)
 Route::get('/login', function () {
     return view('login');
 })->name('login');
 
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 
 // route for signup
 Route::get('/signup', function () {
@@ -28,27 +29,25 @@ Route::get('/signup', function () {
 
 Route::post('/signup', [AuthController::class, 'signup']);
 
-// route for forgot password
+// forgot password: request a reset link by email
 Route::get('/forgot-password', function () {
     return view('forgot-password');
 })->name('forgot.password');
 
-Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
+Route::post('/forgot-password', [AuthController::class, 'forgotPassword'])
+    ->middleware('throttle:5,1');
 
-// route for reset password
-Route::post('/reset-password', [AuthController::class, 'resetPassword']);
+// reset password: opened from the emailed link (route name must be password.reset)
+Route::get('/reset-password/{token}', function (Request $request, string $token) {
+    return view('reset-password', [
+        'token' => $token,
+        'email' => $request->query('email'),
+    ]);
+})->name('password.reset');
 
-Route::get('/reset-password', function () {
-    if (!session()->has('reset_email')) {
-        return redirect()->route('forgot.password')
-        ->withErrors(['email' => 'Please enter your email first to reset your password.']);
-    }
-
-    return view('reset-password');
-})->name('reset.password');
-
-Route::get('/cancel-password-reset', [AuthController::class, 'cancelPasswordReset'])
-    ->name('cancel.password.reset');
+Route::post('/reset-password', [AuthController::class, 'resetPassword'])
+    ->middleware('throttle:5,1')
+    ->name('password.update');
 
 // route for logout
 Route::post('/logout', [AuthController::class, 'logout']);
@@ -67,5 +66,9 @@ Route::middleware('auth')->group(function () {
 Route::get('/product-catalogue', [ProductController::class, 'index'])
     ->name('product.catalogue');
 
-
-
+// admin
+Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', function () {
+        return view('Admin.dashboard');
+    })->name('dashboard');
+});
