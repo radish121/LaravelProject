@@ -1,4 +1,3 @@
-
 <style>
     .navbar-brand {
         font-family: "Bricolage Grotesque", Georgia, serif;
@@ -23,7 +22,7 @@
         background-color: #D7E8FF;
         color: black;
     }
-    
+
 
 
     /* 4. Navbar */
@@ -45,20 +44,15 @@
         color: var(--navy);
     }
     */
-
 </style>
 
 <nav class="navbar navbar-expand-lg shadow-sm px-3 px-lg-4">
     <div class="container-fluid">
 
         <!-- Hamburger -->
-        <button class="navbar-toggler border-0 p-0 me-3"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar"
-                aria-controls="mainNavbar"
-                aria-expanded="false"
-                aria-label="Toggle navigation">
+        <button class="navbar-toggler border-0 p-0 me-3" type="button" data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
+            aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -86,16 +80,25 @@
                     <!-- Logged-in User: Dropdown -->
                     <div class="dropdown">
 
-                        <a class="nav-link text-dark"
-                        href="#"
-                        role="button"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false">
+                        <a class="nav-link text-dark" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
 
                             <i class="fa-solid fa-circle-user fa-lg" style="color: #A2BCDE"></i>
                         </a>
 
                         <ul class="dropdown-menu dropdown-menu-end">
+
+                            @if (auth()->user()->role === 'admin')
+                                <li>
+                                    <a class="dropdown-item" href="{{ route('admin.dashboard') }}">
+                                        <i class="fa-solid fa-gauge me-2"></i>
+                                        Admin Dashboard
+                                    </a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                            @endif
 
                             <li>
                                 <a class="dropdown-item" href="{{ route('profile') }}">
@@ -111,7 +114,9 @@
                                 </a>
                             </li>
 
-                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
 
                             <li>
                                 <form action="/logout" method="POST">
