@@ -64,6 +64,20 @@
         <!-- Icons -->
         <ul class="navbar-nav flex-row align-items-center gap-3 gap-lg-0 ms-auto order-2 order-lg-3">
 
+            <!-- Admin Dashboard (admins only) -->
+            @auth
+                @if (auth()->user()->role === 'admin')
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="{{ route('admin.dashboard') }}" title="Admin Dashboard"
+                            aria-label="Admin Dashboard">
+                            <i class="fa-solid fa-gauge fa-lg"></i>
+                            <span class="ms-1">Admin Dashboard</span>
+                        </a>
+                    </li>
+                @endif
+            @endauth
+
+
             <!-- Shopping Cart -->
             <li class="nav-item">
                 <a class="nav-link text-dark" href="cart.php">
@@ -87,18 +101,6 @@
                         </a>
 
                         <ul class="dropdown-menu dropdown-menu-end">
-
-                            @if (auth()->user()->role === 'admin')
-                                <li>
-                                    <a class="dropdown-item" href="{{ route('admin.dashboard') }}">
-                                        <i class="fa-solid fa-gauge me-2"></i>
-                                        Admin Dashboard
-                                    </a>
-                                </li>
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
-                            @endif
 
                             <li>
                                 <a class="dropdown-item" href="{{ route('profile') }}">
