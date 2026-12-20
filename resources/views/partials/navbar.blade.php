@@ -108,7 +108,7 @@
                             </li>
 
                             <li>
-                                <a class="dropdown-item" href="order-history.php">
+                                <a class="dropdown-item" href="{{ route('orders.index') }}">
                                     <i class="fa-solid fa-box me-2"></i>
                                     My Orders
                                 </a>

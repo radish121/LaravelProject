@@ -58,7 +58,7 @@
             <div class="row g-3">
                @forelse($products as $product)
                     <div class="col-6 col-md-3">
-                        <a class="card product-card h-100" href="#">
+                        <a class="card product-card h-100" href="{{ route('products.show', $product) }}">
                             <div class="product-image">
                                 <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" loading="lazy">
                             </div>

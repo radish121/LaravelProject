@@ -8,6 +8,20 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\OrderHistoryController;
+use App\Http\Controllers\ReviewController;
+
+Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
+
+// put these in the same group you use for other logged-in customer pages
+// (the one that already has your blocked-user check, if any)
+Route::middleware('auth')->group(function () {
+    Route::post('/products/{product}/reviews', [ReviewController::class, 'store'])->name('reviews.store');
+    Route::delete('/products/{product}/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
+
+    Route::get('/orders', [OrderHistoryController::class, 'index'])->name('orders.index');
+    Route::get('/orders/{order}', [OrderHistoryController::class, 'show'])->name('orders.show');
+});
 
 Route::get('/', function () {
     $products = Product::latest()->take(4)->orderByDesc('id')->get();  // get the latest 4 products from the db

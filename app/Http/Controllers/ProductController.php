@@ -100,4 +100,40 @@ class ProductController extends Controller
         
         // return redirect()->back()->with('success', 'Product created successfully!');
     }
+
+    public function show(Product $product)
+    {
+        $product->load(['category', 'stocks']);
+
+        // S, M, L, XL order; other sizes (One Size, kopiah sizes) keep the order they were added in
+        $order = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'];
+        $sizes = $product->stocks
+            ->sortBy(function ($stock) use ($order) {
+                $i = array_search(strtoupper($stock->size), $order, true);
+                return $i === false ? 100 + $stock->id : $i;
+            })
+            ->values();
+
+        // review summary
+        $reviewCount = $product->reviews()->count();
+        $average     = $reviewCount ? round($product->reviews()->avg('rating'), 1) : null;
+        $breakdown   = $product->reviews()
+            ->selectRaw('rating, COUNT(*) as total')
+            ->groupBy('rating')
+            ->pluck('total', 'rating');
+
+        $reviews = $product->reviews()->with('user')->latest()->paginate(5);
+
+        // review form state
+        $user      = auth()->user();
+        $myReview  = $user ? $product->reviews()->where('user_id', $user->id)->first() : null;
+        $canReview = $user ? $product->wasPurchasedBy($user) : false;
+
+        return view('products.show', compact(
+            'product', 'sizes', 'reviews', 'reviewCount', 'average',
+            'breakdown', 'myReview', 'canReview'
+        ));
+    }
 }
+
+
