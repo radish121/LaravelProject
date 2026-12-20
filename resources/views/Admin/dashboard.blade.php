@@ -15,6 +15,13 @@
 
     <p>Welcome, {{ auth()->user()->name ?? auth()->user()->email }}.</p>
 
+    <div class="row g-3">
+      <div class="col-md-6">
+        <a href="{{ route('admin.orders.index') }}" class="card h-100 text-decoration-none text-dark p-4">
+          <h5>Order management</h5>
+          <p class="text-muted mb-0">View orders and update status (Pending, Paid, Shipped, Completed).</p>
+        </a>
+      </div>
       <div class="col-md-6">
         <a href="{{ route('admin.users.index') }}" class="card h-100 text-decoration-none text-dark p-4">
           <h5>User management</h5>
