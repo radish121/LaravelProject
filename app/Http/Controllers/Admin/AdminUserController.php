@@ -9,13 +9,29 @@ use Illuminate\Validation\Rule;
 
 class AdminUserController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $users = User::latest()->paginate(10);
+        $q = trim($request->query('q', ''));
+        $role = $request->query('role');
+        $status = $request->query('status');
 
-        return view('Admin.users.index', compact('users'));
+        $users = User::query()
+            ->when($q !== '', function ($query) use ($q) {
+                $query->where(function ($w) use ($q) {
+                    $w->where('name', 'like', "%{$q}%")
+                        ->orWhere('email', 'like', "%{$q}%")
+                        ->orWhere('phone', 'like', "%{$q}%");
+                });
+            })
+            ->when(in_array($role, ['customer', 'admin']), fn($query) => $query->where('role', $role))
+            ->when($status === 'blocked', fn($query) => $query->where('is_blocked', true))
+            ->when($status === 'active', fn($query) => $query->where('is_blocked', false))
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('Admin.users.index', compact('users', 'q', 'role', 'status'));
     }
-
     public function toggleBlock(Request $request, User $user)
     {
         if ($user->role === 'admin' || $user->id === $request->user()->id) {

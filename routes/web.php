@@ -12,6 +12,8 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\OrderHistoryController;
 use App\Http\Controllers\ReviewController;
+use App\Models\Order;
+use App\Models\User;
 
 Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
 
@@ -86,7 +88,14 @@ Route::get('/product-catalogue', [ProductController::class, 'index'])
 
 Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', function () {
-        return view('Admin.dashboard');
+        return view('Admin.dashboard', [
+            'stats' => [
+                'users'    => User::where('role', 'customer')->count(),
+                'orders'   => Order::count(),
+                'pending'  => Order::where('status', 'pending')->count(),
+                'products' => Product::count(),
+            ],
+        ]);
     })->name('dashboard');
 
     // dashboard (analytics page)
