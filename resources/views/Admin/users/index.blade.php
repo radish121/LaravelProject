@@ -9,6 +9,10 @@
       <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary">Back to dashboard</a>
     </div>
 
+    @if (session('success'))
+      <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+
     @error('user')
       <div class="alert alert-danger">{{ $message }}</div>
     @enderror
@@ -42,10 +46,12 @@
                   <span class="badge text-bg-success">Active</span>
                 @endif
               </td>
-              <td>{{ $user->created_at->format('d M Y') }}</td>
+              <td>{{ optional($user->created_at)->format('d M Y') ?? '—' }}</td>
               <td class="text-end">
-                @if ($user->role !== 'admin')
-                  <div class="d-inline-flex gap-2">
+                <div class="d-inline-flex gap-2">
+                  <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-sm btn-outline-dark">Edit</a>
+
+                  @if ($user->role !== 'admin')
                     <form action="{{ route('admin.users.toggle-block', $user) }}" method="POST">
                       @csrf
                       @method('PATCH')
@@ -55,15 +61,14 @@
                     </form>
 
                     <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
-                          onsubmit="return confirm('Delete {{ $user->email }}? This cannot be undone.')">
+                          data-email="{{ $user->email }}"
+                          onsubmit="return confirm(`Delete ${this.dataset.email}? This cannot be undone.`)">
                       @csrf
                       @method('DELETE')
                       <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
                     </form>
-                  </div>
-                @else
-                  <span class="text-muted small">Protected</span>
-                @endif
+                  @endif
+                </div>
               </td>
             </tr>
           @empty

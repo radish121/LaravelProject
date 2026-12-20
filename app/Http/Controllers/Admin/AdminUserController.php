@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class AdminUserController extends Controller
 {
@@ -21,7 +22,7 @@ class AdminUserController extends Controller
             return back()->withErrors(['user' => 'You cannot block an admin account.']);
         }
 
-        $user->is_blocked = ! $user->is_blocked;
+        $user->is_blocked = !$user->is_blocked;
         $user->save();
 
         return back()->with('success', $user->is_blocked ? 'User blocked.' : 'User unblocked.');
@@ -36,5 +37,30 @@ class AdminUserController extends Controller
         $user->delete();
 
         return back()->with('success', 'User deleted.');
+    }
+    public function edit(User $user)
+    {
+        return view('Admin.users.edit', compact('user'));
+    }
+
+    public function update(Request $request, User $user)
+    {
+        $data = $request->validate([
+            'name' => ['nullable', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'address' => ['nullable', 'string', 'max:500'],
+            'role' => ['required', Rule::in(['customer', 'admin'])],
+        ]);
+
+        // an admin cannot change their own role, so the system never ends up with no admin
+        if ($user->id === $request->user()->id) {
+            $data['role'] = $user->role;
+        }
+
+        // forceFill because role is not in #[Fillable] on purpose
+        $user->forceFill($data)->save();
+
+        return redirect()->route('admin.users.index')->with('success', 'User updated.');
     }
 }
