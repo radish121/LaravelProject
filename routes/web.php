@@ -6,6 +6,7 @@ use App\Http\Controllers\ProfileController;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AdminOrderController;
 
 Route::get('/', function () {
     $products = Product::latest()->take(4)->orderByDesc('id')->get();  // get the latest 4 products from the db
@@ -66,9 +67,18 @@ Route::middleware('auth')->group(function () {
 Route::get('/product-catalogue', [ProductController::class, 'index'])
     ->name('product.catalogue');
 
-// admin
 Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', function () {
         return view('Admin.dashboard');
     })->name('dashboard');
+
+    // user management
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::patch('/users/{user}/block', [AdminUserController::class, 'toggleBlock'])->name('users.toggle-block');
+    Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
+
+    // order management
+    Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
+    Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
+    Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.update-status');
 });
