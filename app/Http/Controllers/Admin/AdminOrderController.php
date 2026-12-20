@@ -28,7 +28,7 @@ class AdminOrderController extends Controller
 
     public function show(Order $order)
     {
-        $order->load(['user', 'items']);
+        $order->load(['user', 'items.product']);
 
         return view('Admin.orders.show', [
             'order'    => $order,
