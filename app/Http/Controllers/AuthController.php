@@ -12,14 +12,24 @@ use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
-
-    public function login(Request $request){ // to receive request data from login form
+    public function login(Request $request) // to receive request data from login form
+    {
         $incomingFields = $request->validate([
             'email' => 'required|email',
             'password' => 'required',
         ]);
 
-        if(Auth::attempt($incomingFields)){ // check if user exists in database
+        if (Auth::attempt($incomingFields)) { // check if user exists in database
+            if (Auth::user()->is_blocked) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()->withErrors([
+                    'login' => 'Your account has been blocked. Please contact the admin.',
+                ])->onlyInput('email');
+            }
+
             $request->session()->regenerate(); // regenerate session to prevent session fixation attacks
 
             // admins go to the dashboard, everyone else goes to home
@@ -34,25 +44,25 @@ class AuthController extends Controller
         return back()->withErrors([
             'login' => 'Invalid email or password.',
         ])->onlyInput('email');
-
     }
 
-    public function signup(Request $request){ // to receive request data from register form
-        $incomingFields =  $request->validate([
+    public function signup(Request $request) // to receive request data from register form
+    {
+        $incomingFields = $request->validate([
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:6|confirmed',
         ]);
 
         $incomingFields['password'] = Hash::make($incomingFields['password']); // hash the pass before saving to db
-        $user = User::create($incomingFields); // create new user in the database
+        User::create($incomingFields); // create new user in the database
 
         return redirect()->route('login')
             ->with('success', 'Signup successfull! Please login to continue.');
-
     }
 
     // send a reset link by email
-    public function forgotPassword(Request $request){
+    public function forgotPassword(Request $request)
+    {
         $request->validate([
             'email' => 'required|email',
         ]);
@@ -64,7 +74,8 @@ class AuthController extends Controller
     }
 
     // reset the password using the token from the email
-    public function resetPassword(Request $request){
+    public function resetPassword(Request $request)
+    {
         $request->validate([
             'token'    => 'required',
             'email'    => 'required|email',
@@ -94,12 +105,12 @@ class AuthController extends Controller
         ]);
     }
 
-    public function logout(Request $request){
+    public function logout(Request $request)
+    {
         Auth::logout();
         $request->session()->invalidate();      // destroy the old session
         $request->session()->regenerateToken(); // new CSRF token
 
         return redirect('/')->with('success', 'You have successfully logged out!');
     }
-
 }

@@ -67,8 +67,15 @@ Route::get('/product-catalogue', [ProductController::class, 'index'])
     ->name('product.catalogue');
 
 // admin
+use App\Http\Controllers\Admin\AdminUserController;
+
 Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', function () {
         return view('Admin.dashboard');
     })->name('dashboard');
+
+    // user management
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::patch('/users/{user}/block', [AdminUserController::class, 'toggleBlock'])->name('users.toggle-block');
+    Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
 });
