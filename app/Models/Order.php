@@ -8,7 +8,15 @@ class Order extends Model
 {
     public const STATUSES = ['pending', 'paid', 'shipped', 'completed'];
 
-    protected $fillable = ['user_id', 'status', 'total', 'shipping_address'];
+    protected $fillable = [
+        'user_id',
+        'status',
+        'total',
+        'shipping_name',
+        'shipping_address',
+        'shipping_fee',
+        'payment_method',
+    ];
 
     public function user()
     {

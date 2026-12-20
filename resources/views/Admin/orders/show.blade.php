@@ -29,7 +29,7 @@
             <tbody>
               @foreach ($order->items as $item)
                 <tr>
-                  <td>{{ $item->product_name }}</td>
+                  <td>{{ $item->product->name ?? 'Deleted product' }}</td>
                   <td>{{ $item->size ?? '—' }}</td>
                   <td class="text-end">RM{{ number_format($item->price, 2) }}</td>
                   <td class="text-end">{{ $item->quantity }}</td>
@@ -50,10 +50,12 @@
       <div class="col-lg-4">
         <div class="border rounded p-3 mb-3">
           <h5>Customer</h5>
-          <p class="mb-1">{{ $order->user->name ?? '—' }}</p>
+          <p class="mb-1">{{ $order->shipping_name ?? ($order->user->name ?? '—') }}</p>
           <p class="mb-1">{{ $order->user->email ?? 'Deleted user' }}</p>
           <p class="mb-1">{{ $order->user->phone ?? '' }}</p>
-          <p class="text-muted small mb-0">{{ $order->shipping_address ?? 'No shipping address' }}</p>
+          <p class="text-muted small mb-1">{{ $order->shipping_address ?? 'No shipping address' }}</p>
+          <p class="small mb-1">Payment: {{ $order->payment_method ?? '—' }}</p>
+          <p class="small mb-0">Shipping fee: RM{{ number_format($order->shipping_fee, 2) }}</p>
         </div>
 
         <div class="border rounded p-3">
