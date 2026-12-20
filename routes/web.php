@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminProductController;
 
 Route::get('/', function () {
     $products = Product::latest()->take(4)->orderByDesc('id')->get();  // get the latest 4 products from the db
@@ -72,6 +74,12 @@ Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', function () {
         return view('Admin.dashboard');
     })->name('dashboard');
+
+    // dashboard (analytics page)
+    Route::get('/dashboard/analytics', [AdminDashboardController::class, 'index'])->name('dashboard.index');
+
+    // product management
+    Route::resource('products', AdminProductController::class);
 
     // user management
     Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
