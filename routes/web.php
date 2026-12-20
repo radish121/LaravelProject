@@ -7,6 +7,7 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminOrderController;
+use App\Http\Controllers\Admin\AdminUserController;
 
 Route::get('/', function () {
     $products = Product::latest()->take(4)->orderByDesc('id')->get();  // get the latest 4 products from the db
