@@ -125,7 +125,7 @@
       <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
         @foreach ($products as $product)
             <div class="col">
-                <a class="card product-card h-100" href="#">
+                <a class="card product-card h-100" href="{{ route('products.show', $product) }}">
                     <div class="product-image">
                         <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" loading="lazy">
                     </div>

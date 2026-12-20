@@ -12,4 +12,10 @@ class OrderItem extends Model
     {
         return $this->belongsTo(Order::class);
     }
+
+    // can be null: order_items.product_id is nullOnDelete, so the product may have been removed
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
+    }
 }
