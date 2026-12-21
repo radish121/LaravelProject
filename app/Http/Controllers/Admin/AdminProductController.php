@@ -42,14 +42,31 @@ class AdminProductController extends Controller
         $product->stocks()->whereNotIn('size', $keep)->delete();
     }
 
-    public function index()
-    {
-        $products   = Product::with(['category', 'stocks'])->latest()->paginate(10);
-        $categories = Category::orderBy('name')->get();
+   public function index(Request $request)
+{
+    $query = Product::with(['category', 'stocks'])
+        ->when($request->q, fn ($q, $s) => $q->where(fn ($w) => $w
+            ->where('name', 'like', "%{$s}%")
+            ->orWhere('material', 'like', "%{$s}%")))
+        ->when($request->category, fn ($q, $c) => $q->where('category_id', $c))
+        ->when($request->stock === 'low', fn ($q) => $q->whereHas('stocks',
+            fn ($s) => $s->where('stock', '>', 0)->where('stock', '<=', 5)))
+        ->when($request->stock === 'out', fn ($q) => $q->whereHas('stocks',
+            fn ($s) => $s->where('stock', 0)));
 
-        return view('Admin.products.index', compact('products', 'categories'));
+    switch ($request->sort) {
+        case 'name':       $query->orderBy('name');        break;
+        case 'price_asc':  $query->orderBy('price');       break;
+        case 'price_desc': $query->orderByDesc('price');   break;
+        case 'oldest':     $query->orderBy('id');          break;
+        default:           $query->orderByDesc('id');      // newest first
     }
 
+    $products   = $query->paginate(10)->withQueryString();
+    $categories = Category::orderBy('name')->get();
+
+    return view('Admin.products.index', compact('products', 'categories'));
+}
     public function store(Request $request)
     {
         $data = $request->validate($this->rules());
