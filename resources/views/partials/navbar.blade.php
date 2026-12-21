@@ -80,7 +80,7 @@
 
             <!-- Shopping Cart -->
             <li class="nav-item">
-                <a class="nav-link text-dark" href="cart.php">
+                <a class="nav-link text-dark" href="{{ route('cart.index') }}">
                     <i class="fa-solid fa-bag-shopping fa-lg"></i>
                 </a>
             </li>
