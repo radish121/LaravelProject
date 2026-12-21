@@ -60,7 +60,7 @@
         'title' => 'Dashboard',
         'desc'  => 'View sales analytics, orders, and stock level.',
         'icon'  => 'fa-chart-line',
-        'route' => 'admin.analytics',
+        'route' => 'admin.dashboard.index',
       ],
       [
         'title' => 'Product management',
