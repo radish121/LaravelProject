@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CartItem;
 use App\Models\Order;
 use App\Models\OrderItem;
-use App\Models\Product;
 use App\Models\ProductStock;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,12 +19,17 @@ class CheckoutController extends Controller
 
     public function index(Request $request): View|RedirectResponse
     {
-        $cart = session(self::SESSION_KEY, []);
-        if (empty($cart)) {
+        $user = $request->user();
+
+        $cartItems = CartItem::with('product')
+            ->where('user_id', $user->id)
+            ->get();
+
+        if ($cartItems->isEmpty()) {
             return redirect()->route('cart.index')->withErrors(['cart' => 'Your cart is empty.']);
         }
 
-        [$items, $subtotal] = $this->buildCartSummary($cart);
+        [$items, $subtotal] = $this->buildCartSummary($cartItems);
         if (empty($items)) {
             return redirect()->route('cart.index')->withErrors(['cart' => 'Your cart items are no longer available.']);
         }
@@ -33,7 +38,7 @@ class CheckoutController extends Controller
         $total = $subtotal + $shippingFee;
 
         return view('checkout.index', [
-            'user' => $request->user(),
+            'user' => $user,
             'items' => $items,
             'subtotal' => $subtotal,
             'shippingFee' => $shippingFee,
@@ -49,28 +54,34 @@ class CheckoutController extends Controller
             'payment_method' => ['required', 'string', 'in:fpx,card,e_wallet,cod'],
         ]);
 
-        $cart = session(self::SESSION_KEY, []);
-        if (empty($cart)) {
-            return redirect()->route('cart.index')->withErrors(['cart' => 'Your cart is empty.']);
-        }
-
         $user = $request->user();
 
         try {
-            $order = DB::transaction(function () use ($cart, $validated, $user) {
+            $order = DB::transaction(function () use ($validated, $user) {
+                $cartItems = CartItem::with('product')
+                    ->where('user_id', $user->id)
+                    ->lockForUpdate()
+                    ->get();
+
+                if ($cartItems->isEmpty()) {
+                    throw ValidationException::withMessages([
+                        'cart' => 'Your cart is empty.',
+                    ]);
+                }
+
                 $subtotal = 0.0;
                 $orderLines = [];
 
-                foreach ($cart as $entry) {
-                    $product = Product::find($entry['product_id'] ?? null);
+                foreach ($cartItems as $row) {
+                    $product = $row->product;
                     if (! $product) {
                         throw ValidationException::withMessages([
                             'cart' => 'One of the products in your cart no longer exists.',
                         ]);
                     }
 
-                    $size = (string) ($entry['size'] ?? 'Default');
-                    $qty = max(1, (int) ($entry['quantity'] ?? 1));
+                    $size = (string) $row->size;
+                    $qty = max(1, (int) $row->quantity);
 
                     $stockRow = ProductStock::where('product_id', $product->id)
                         ->where('size', $size)
@@ -123,6 +134,8 @@ class CheckoutController extends Controller
                     ]);
                 }
 
+                CartItem::where('user_id', $user->id)->delete();
+
                 return $order;
             });
         } catch (ValidationException $e) {
@@ -136,19 +149,19 @@ class CheckoutController extends Controller
             ->with('success', "Order #{$order->id} placed successfully!");
     }
 
-    private function buildCartSummary(array $cart): array
+    private function buildCartSummary($cartItems): array
     {
         $items = [];
         $subtotal = 0.0;
 
-        foreach ($cart as $entry) {
-            $product = Product::find($entry['product_id'] ?? null);
+        foreach ($cartItems as $row) {
+            $product = $row->product;
             if (! $product) {
                 continue;
             }
 
-            $size = (string) ($entry['size'] ?? 'Default');
-            $quantity = max(1, (int) ($entry['quantity'] ?? 1));
+            $size = (string) $row->size;
+            $quantity = max(1, (int) $row->quantity);
             $unitPrice = (float) $product->price;
             $lineTotal = $unitPrice * $quantity;
             $subtotal += $lineTotal;
