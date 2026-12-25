@@ -31,6 +31,12 @@ class AppServiceProvider extends ServiceProvider
                 $cartCount = DB::table('cart_items')
                     ->where('user_id', Auth::id())
                     ->sum('quantity');
+
+                // Include guest items that haven't been merged yet
+                $cartCount += collect(session('cart', []))->sum('quantity');
+            } else {
+                // Count guest cart items from session
+                $cartCount = collect(session('cart', []))->sum('quantity');
             }
 
             $view->with('cartCount', $cartCount);
