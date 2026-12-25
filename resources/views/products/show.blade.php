@@ -19,6 +19,39 @@
   .pd-pills .nav-link { color:#364457; }
   .pd-pills .nav-link.active { background:#364457; color:#fff; }
   .pd-link { color:#364457; font-weight:600; }
+
+    /* Product image */
+    .pd-image-frame {
+        width: 100%;
+        max-width: 500px;
+        aspect-ratio: 1 / 1;
+        background-color: #f8f9fa;
+        border-radius: 12px;
+        overflow: hidden;
+        margin: 0 auto;
+    }
+
+    .pd-image-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 4rem;
+    }
+
+    /* Product details */
+    .pd-details {
+        height: 100%;
+    }
+
+    @media (max-width: 767.98px) {
+        .pd-image-frame {
+            max-width: 420px;
+        }
+
+        .pd-image-frame img {
+            padding: 1rem;
+        }
+    }
 </style>
 @endpush
 
@@ -45,73 +78,104 @@
     @endif
 
     {{-- ===== Product ===== --}}
-    <div class="row g-5">
+    <div class="row g-5 g-lg-5 align-items-start">
+
+        {{-- Product Image --}}
         <div class="col-md-6">
-            @if ($product->image_url)
-                <img src="{{ $product->image_url }}" alt="{{ $product->name }}"
-                     class="img-fluid rounded w-100" style="aspect-ratio: 1 / 1; object-fit: cover;">
-            @else
-                <div class="rounded bg-light d-flex align-items-center justify-content-center text-muted w-100"
-                     style="aspect-ratio: 1 / 1;">No image</div>
-            @endif
+            <div class="pd-image-frame">
+                @if ($product->image_url)
+                    <img src="{{ $product->image_url }}" alt="{{ $product->name }}">
+                @else
+                    <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                        No image
+                    </div>
+                @endif
+            </div>
         </div>
 
+        {{-- Product Details --}}
         <div class="col-md-6">
-            <p class="text-muted mb-1">{{ $product->category->name }}</p>
-            <h1 class="h2 mb-2">{{ $product->name }}</h1>
+            <div class="pd-details">
 
-            <a href="#reviews" class="text-decoration-none text-secondary small">
-                @include('products._stars', ['value' => $average])
-                {{ $average ? number_format($average, 1) : 'No ratings yet' }}
-                @if ($reviewCount) ({{ $reviewCount }} {{ Str::plural('review', $reviewCount) }}) @endif
-            </a>
+                <p class="text-muted mb-1">{{ $product->category->name }}</p>
 
-            <p class="h3 mt-3">RM {{ number_format($product->price, 2) }}</p>
-            <p class="text-secondary">{{ $product->short_desc }}</p>
+                <h1 class="h2 mb-2">{{ $product->name }}</h1>
 
-            @if ($product->material)
-                <p class="small text-muted">Material: <span class="text-body">{{ $product->material }}</span></p>
-            @endif
+                <a href="#reviews" class="text-decoration-none text-secondary small">
+                    @include('products._stars', ['value' => $average])
+                    {{ $average ? number_format($average, 1) : 'No ratings yet' }}
 
-            <form action="{{ $cartRoute ?? '#' }}" method="POST" class="mt-4">
-                @csrf
+                    @if ($reviewCount)
+                        ({{ $reviewCount }} {{ Str::plural('review', $reviewCount) }})
+                    @endif
+                </a>
 
-                @if ($sizes->isNotEmpty())
-                    <fieldset class="mb-3">
-                        <legend class="fs-6 fw-semibold">Size</legend>
-                        <div class="d-flex flex-wrap gap-2">
-                            @foreach ($sizes as $stock)
-                                <input type="radio" class="btn-check" name="size" id="size{{ $stock->id }}"
-                                       value="{{ $stock->size }}" autocomplete="off"
-                                       @disabled($stock->stock < 1)
-                                       @checked($firstInStock && $firstInStock->id === $stock->id) required>
-                                <label class="btn pd-btn-outline-navy" for="size{{ $stock->id }}">{{ $stock->size }}</label>
-                            @endforeach
-                        </div>
-                    </fieldset>
+                <p class="h3 mt-3">RM {{ number_format($product->price, 2) }}</p>
+
+                <p class="text-secondary">{{ $product->description }}</p>
+
+                @if ($product->material)
+                    <p class="small text-muted">
+                        Material:
+                        <span class="text-body">{{ $product->material }}</span>
+                    </p>
                 @endif
 
-                <div class="d-flex align-items-end gap-3 mb-4">
-                    <div>
-                        <label for="quantity" class="form-label fw-semibold">Quantity</label>
-                        <input id="quantity" type="number" name="quantity" value="1" min="1" max="10"
-                               class="form-control" style="width: 6rem;">
-                    </div>
-                    <span class="pb-2 {{ $totalStock > 0 ? 'text-success' : 'text-danger' }}">
-                        {{ $totalStock > 0 ? 'In stock' : 'Out of stock' }}
-                    </span>
-                </div>
+                <form action="{{ $cartRoute ?? '#' }}" method="POST" class="mt-4">
+                    @csrf
 
-                <button type="submit" class="btn pd-btn-navy px-4" @disabled($totalStock < 1 || ! $cartRoute)>Add to cart</button>
-            </form>
+                    @if ($sizes->isNotEmpty())
+                        <fieldset class="mb-3">
+                            <legend class="fs-6 fw-semibold">Size</legend>
+
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach ($sizes as $stock)
+                                    <input type="radio" class="btn-check"
+                                        name="size" id="size{{ $stock->id }}"
+                                        value="{{ $stock->size }}"
+                                        autocomplete="off"
+                                        @disabled($stock->stock < 1)
+                                        @checked($firstInStock && $firstInStock->id === $stock->id)
+                                        required>
+
+                                    <label class="btn pd-btn-outline-navy"
+                                        for="size{{ $stock->id }}">
+                                        {{ $stock->size }}
+                                    </label>
+                                @endforeach
+                            </div>
+                        </fieldset>
+                    @endif
+
+                    <div class="d-flex align-items-end gap-3 mb-4">
+                        <div>
+                            <label for="quantity" class="form-label fw-semibold">Quantity</label>
+                            <input id="quantity" type="number" name="quantity"
+                                value="1" min="1" max="10"
+                                class="form-control" style="width: 6rem;">
+                        </div>
+
+                        <span class="pb-2 {{ $totalStock > 0 ? 'text-success' : 'text-danger' }}">
+                            {{ $totalStock > 0 ? 'In stock' : 'Out of stock' }}
+                        </span>
+                    </div>
+
+                    <button type="submit" class="btn pd-btn-navy px-4"
+                            @disabled($totalStock < 1 || ! $cartRoute)>
+                        Add to cart
+                    </button>
+                </form>
+
+            </div>
         </div>
+
     </div>
 
     {{-- ===== Description ===== --}}
-    <section class="mt-5" style="max-width: 48rem;">
+    {{-- <section class="mt-5" style="max-width: 48rem;">
         <h2 class="h5">About this product</h2>
         <p class="text-secondary" style="white-space: pre-line;">{{ $product->description }}</p>
-    </section>
+    </section> --}}
 
     {{-- ===== Reviews ===== --}}
     <section id="reviews" class="mt-5 pt-4 border-top">
