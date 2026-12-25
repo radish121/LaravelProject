@@ -179,7 +179,7 @@ class CartController extends Controller
             session([self::SESSION_KEY => $cart]);
         }
 
-        return redirect()->route('cart.index')->with('success', "{$product->name} ({$size}) added to cart.");
+        return back()->with('success', "{$product->name} ({$size}) added to cart.");
     }
 
     public function update(Request $request, string $itemKey): RedirectResponse
