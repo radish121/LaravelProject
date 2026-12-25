@@ -77,11 +77,24 @@
                 @endif
             @endauth
 
-
             <!-- Shopping Cart -->
             <li class="nav-item">
-                <a class="nav-link text-dark" href="{{ route('cart.index') }}">
-                    <i class="fa-solid fa-bag-shopping fa-lg"></i>
+                <a class="nav-link text-dark d-flex align-items-center justify-content-center"
+                href="{{ route('cart.index') }}">
+
+                    <span class="position-relative d-inline-flex align-items-center justify-content-center"
+                        style="width: 30px; height: 30px;">
+
+                        <i class="fa-solid fa-bag-shopping fa-xl"></i>
+
+                        @if ($cartCount > 0)
+                            <span class="position-absolute badge rounded-pill bg-danger"
+                                style="font-size: 9px; padding: 3px 5px; top: 2px; right: -5px;">
+                                {{ $cartCount }}
+                            </span>
+                        @endif
+
+                    </span>
                 </a>
             </li>
 
