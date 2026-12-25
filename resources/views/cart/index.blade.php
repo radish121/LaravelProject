@@ -11,11 +11,11 @@
       </a>
     </div>
 
-    @if (session('success'))
+    {{-- @if (session('success'))
       <div class="alert alert-success" role="alert">
         {{ session('success') }}
       </div>
-    @endif
+    @endif --}}
 
         @if (session('warning'))
       <div class="alert alert-warning" role="alert">
@@ -35,11 +35,11 @@
     @endif
 
     @if (empty($items))
-      <div class="card border-0 shadow-sm text-center py-5 px-3">
+      <div class="card text-center py-5 px-3" style="border: 1px solid #e5e7eb;">
         <p class="text-secondary mb-3">Your shopping cart is currently empty.</p>
         <div>
-          <a href="{{ route('product.catalogue') }}" class="btn btn-dark px-4">
-            Browse Products
+          <a href="{{ route('product.catalogue') }}" style="padding: 0.65rem 4rem;" class="btn btn-dark rounded-pill">
+              Browse Products
           </a>
         </div>
       </div>
