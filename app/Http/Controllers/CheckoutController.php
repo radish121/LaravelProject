@@ -49,9 +49,10 @@ class CheckoutController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'shipping_name' => ['required', 'string', 'max:150'],
+            'shipping_name'    => ['required', 'string', 'max:150'],
+            'shipping_phone'   => ['required', 'string', 'regex:/^[0-9+\-\s]{8,20}$/'],
             'shipping_address' => ['required', 'string', 'max:500'],
-            'payment_method' => ['required', 'string', 'in:fpx,card,e_wallet,cod'],
+            'payment_method'   => ['required', 'string', 'in:fpx,card,e_wallet,cod'],
         ]);
 
         $user = $request->user();
@@ -133,6 +134,13 @@ class CheckoutController extends Controller
                         'size' => $line['size'],
                     ]);
                 }
+
+                // Remember phone and address for next time
+                $user->update([
+                    'name'   => $validated['shipping_name'],
+                    'phone'   => $validated['shipping_phone'],
+                    'address' => $validated['shipping_address'],
+                ]);
 
                 CartItem::where('user_id', $user->id)->delete();
 
