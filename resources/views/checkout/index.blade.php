@@ -30,21 +30,26 @@
 
           <div class="mb-3">
             <label for="shipping_name" class="form-label">Recipient Name</label>
-            <input type="text"
-                   id="shipping_name"
-                   name="shipping_name"
-                   value="{{ old('shipping_name', $user->name ?? '') }}"
-                   required
+            <input type="text" id="shipping_name" name="shipping_name" value="{{ old('shipping_name', $user->name ?? '') }}"
+                   required placeholder="e.g. Faris Aiman"
                    class="form-control">
           </div>
 
           <div class="mb-3">
+            <label for="shipping_phone" class="form-label">Phone Number</label>
+            <input type="tel" id="shipping_phone" name="shipping_phone" value="{{ old('shipping_phone', $user->phone ?? '') }}" required
+                  maxlength="20" inputmode="tel" autocomplete="tel" placeholder="e.g. 012-3456789"
+                  class="form-control @error('shipping_phone') is-invalid @enderror">
+            @error('shipping_phone')
+              <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+          </div>
+
+          <div class="mb-3">
             <label for="shipping_address" class="form-label">Shipping Address</label>
-            <textarea id="shipping_address"
-                      name="shipping_address"
-                      rows="3"
-                      required
-                      class="form-control">{{ old('shipping_address') }}</textarea>
+            <textarea id="shipping_address" name="shipping_address" rows="2" required maxlength="500"
+                      class="form-control">{{ old('shipping_address', $user->address ?? '') }}</textarea>
+            <div class="form-text">Your details will be saved to your profile for next time.</div>
           </div>
 
           <div class="mb-4">
@@ -57,7 +62,7 @@
             </select>
           </div>
 
-          <button type="submit" class="btn btn-dark btn-lg w-100">
+          <button type="submit" class="btn btn-dark btn-md w-100">
             Place Order (RM {{ number_format($total, 2) }})
           </button>
         </form>
