@@ -47,12 +47,13 @@ class Product extends Model
             : asset('storage/' . ltrim($this->image, '/'));
     }
 
-    // true if this user has a paid, shipped or completed order containing this product
+    // true if this user has a completed order containing this product
     public function wasPurchasedBy(User $user): bool
     {
         return OrderItem::where('product_id', $this->id)
             ->whereHas('order', fn ($q) => $q->where('user_id', $user->id)
-                ->whereIn('status', ['paid', 'shipped', 'completed']))
+                ->where('status', 'completed'))
             ->exists();
     }
+    
 }
