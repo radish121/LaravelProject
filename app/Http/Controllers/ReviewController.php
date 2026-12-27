@@ -25,7 +25,7 @@ class ReviewController extends Controller
         $product->reviews()->updateOrCreate(['user_id' => $user->id], $data);
 
         return redirect()->to(route('products.show', $product) . '#reviews')
-            ->with('review_success', 'Thanks, your review has been saved.');
+            ->with('success', 'Thanks, your review has been saved.');
     }
 
     public function destroy(Request $request, Product $product, Review $review)
@@ -41,6 +41,6 @@ class ReviewController extends Controller
         $review->delete();
 
         return redirect()->to(route('products.show', $product) . '#reviews')
-            ->with('review_success', 'Review deleted.');
+            ->with('success', 'Review deleted.');
     }
 }

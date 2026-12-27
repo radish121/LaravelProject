@@ -38,8 +38,8 @@
       <div class="card text-center py-5 px-3" style="border: 1px solid #e5e7eb;">
         <p class="text-secondary mb-3">Your shopping cart is currently empty.</p>
         <div>
-          <a href="{{ route('product.catalogue') }}" style="padding: 0.65rem 4rem;" class="btn btn-dark rounded-pill">
-              Browse Products
+          <a href="{{ route('product.catalogue') }}" class="btn btn-dark px-4">
+            Browse Products
           </a>
         </div>
       </div>
