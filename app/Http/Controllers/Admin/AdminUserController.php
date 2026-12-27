@@ -61,18 +61,16 @@ class AdminUserController extends Controller
 
     public function update(Request $request, User $user)
     {
+        // an admin cannot change their own role, so the system never ends up with no admin
+        $isSelf = $user->id === $request->user()->id;
+
         $data = $request->validate([
             'name' => ['nullable', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'phone' => ['nullable', 'string', 'max:20'],
             'address' => ['nullable', 'string', 'max:500'],
-            'role' => ['required', Rule::in(['customer', 'admin'])],
+            'role' => $isSelf ? ['exclude'] : ['required', Rule::in(['customer', 'admin'])],
         ]);
-
-        // an admin cannot change their own role, so the system never ends up with no admin
-        if ($user->id === $request->user()->id) {
-            $data['role'] = $user->role;
-        }
 
         // forceFill because role is not in #[Fillable] on purpose
         $user->forceFill($data)->save();

@@ -41,35 +41,50 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     
-    @if (session('success'))
-        <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1050;">
-            <div class="toast align-items-center text-white bg-success border-0"
-                role="alert" aria-live="assertive" aria-atomic="true">
+    @if (session('success') || session('error') || $errors->any())
+        <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1050;">
 
-                <div class="d-flex">
-                    <div class="toast-body">
-                        {{ session('success') }}
+            @if (session('success'))
+                <div class="toast align-items-center text-white bg-success border-0"
+                    role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            {{ session('success') }}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                                data-bs-dismiss="toast" aria-label="Close"></button>
                     </div>
-
-                    <button type="button"
-                            class="btn-close btn-close-white me-2 m-auto"
-                            data-bs-dismiss="toast"
-                            aria-label="Close">
-                    </button>
                 </div>
-            </div>
+            @endif
+
+            @if (session('error') || $errors->any())
+                <div class="toast align-items-center text-white bg-danger border-0"
+                    role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            @if (session('error'))
+                                <div>{{ session('error') }}</div>
+                            @endif
+
+                            @foreach ($errors->all() as $error)
+                                <div>{{ $error }}</div>
+                            @endforeach
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                                data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+            @endif
+
         </div>
 
         <script>
             document.addEventListener('DOMContentLoaded', function () {
-                const toastEl = document.querySelector('.toast');
-                const toast = new bootstrap.Toast(toastEl, {
-                    delay: 4000
+                document.querySelectorAll('.toast').forEach(function (toastEl) {
+                    new bootstrap.Toast(toastEl, { delay: 4000 }).show();
                 });
-                toast.show();
             });
         </script>
     @endif
-
 </body>
 </html>

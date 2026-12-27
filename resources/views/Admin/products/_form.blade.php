@@ -29,12 +29,12 @@
 
 <div class="mb-3">
   <label class="form-label">Short description</label>
-  <input type="text" name="short_desc" class="form-control" value="{{ $val('short_desc', $product->short_desc ?? '') }}">
+  <input type="text" name="short_desc" class="form-control" value="{{ $val('short_desc', $product->short_desc ?? '') }}" required>
 </div>
 
 <div class="mb-3">
   <label class="form-label">Description</label>
-  <textarea name="description" rows="3" class="form-control">{{ $val('description', $product->description ?? '') }}</textarea>
+  <textarea name="description" rows="3" class="form-control" required>{{ $val('description', $product->description ?? '') }}</textarea>
 </div>
 
 <div class="row">
@@ -82,12 +82,17 @@
 </div>
 
 <div class="mb-3">
-  <label class="form-label">Image</label>
+  <label class="form-label">Image </span></label>
   @if (isset($product) && $product->image)
     <div class="mb-2">
       <img src="{{ asset('storage/' . $product->image) }}" alt="" width="100">
       <small class="text-muted d-block">Upload a new file only if you want to replace it.</small>
     </div>
   @endif
-  <input type="file" name="image" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+  <input type="file" name="image" class="form-control @error('image') is-invalid @enderror"
+         accept=".jpg,.jpeg,.png,.webp"
+         @required(!isset($product) || !$product->image)>
+  @error('image')
+    <div class="invalid-feedback">{{ $message }}</div>
+  @enderror
 </div>
