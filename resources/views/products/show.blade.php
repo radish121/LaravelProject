@@ -23,9 +23,9 @@
     /* Product image */
     .pd-image-frame {
         width: 100%;
-        max-width: 500px;
+        max-width: 480px;
         aspect-ratio: 1 / 1;
-        background-color: #f8f9fa;
+        background-color: #f0eeee;
         border-radius: 12px;
         overflow: hidden;
         margin: 0 auto;
@@ -45,7 +45,7 @@
 
     @media (max-width: 767.98px) {
         .pd-image-frame {
-            max-width: 420px;
+            max-width: 370px;
         }
 
         .pd-image-frame img {
@@ -67,7 +67,7 @@
 
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ url('/') }}">Home</a></li>
+            <li class="breadcrumb-item"><a  class="text-dark text-decoration-none fw-bold" href="{{ route('product.catalogue')}}">Products</a></li>
             <li class="breadcrumb-item">{{ $product->category->name }}</li>
             <li class="breadcrumb-item active" aria-current="page">{{ $product->name }}</li>
         </ol>
