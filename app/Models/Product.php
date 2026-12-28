@@ -48,11 +48,17 @@ class Product extends Model
     }
 
     // true if this user has a completed order containing this product
-    public function wasPurchasedBy(User $user): bool
+    public function wasPurchasedBy(User $user, ?int $orderId = null): bool
     {
         return OrderItem::where('product_id', $this->id)
-            ->whereHas('order', fn ($q) => $q->where('user_id', $user->id)
-                ->where('status', 'completed'))
+            ->whereHas('order', function ($query) use ($user, $orderId) {
+                $query->where('user_id', $user->id)
+                    ->where('status', 'completed');
+
+                if ($orderId !== null) {
+                    $query->where('id', $orderId);
+                }
+            })
             ->exists();
     }
     
