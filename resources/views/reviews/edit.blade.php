@@ -120,21 +120,6 @@
                 </div>
             @enderror
 
-            {{-- <div class="d-flex justify-content-between align-items-center"> --}}
-                {{-- Cancel and Update --}}
-                {{-- <div class="d-flex gap-2">
-                    <a href="{{ route('products.show', $product) }}"
-                    class="btn btn-outline-secondary">
-                        Cancel
-                    </a>
-
-                    <button type="submit" class="btn pd-btn-navy">
-                        Update Review
-                    </button>
-                </div> --}}
-
-
-            {{-- </div> --}}
         </form>
         
         {{-- Action buttons --}}
