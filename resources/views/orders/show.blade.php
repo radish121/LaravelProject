@@ -62,6 +62,7 @@
                                             @php
                                                 $review = $item->product->reviews()
                                                     ->where('user_id', auth()->id())
+                                                    ->where('order_id', $order->id)
                                                     ->first();
                                             @endphp
 
@@ -71,7 +72,7 @@
                                                     Update review
                                                 </a>
                                             @else
-                                                <a href="{{ route('reviews.create', $item->product) }}"
+                                                <a href="{{ route('reviews.create', ['product' => $item->product->id, 'order' => $order->id]) }}"
                                                 class="d-block small">
                                                     Write a review
                                                 </a>

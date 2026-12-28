@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Order;
 use App\Models\Product;
 use App\Models\Review;
 use Illuminate\Http\Request;
@@ -9,19 +10,26 @@ use Illuminate\Http\Request;
 class ReviewController extends Controller
 {
     // Display the form for creating a review
-    public function create(Product $product)
+    public function create(Request $request, Product $product)
     {
-        // Only customers with completed purchases can review
-        abort_unless($product->wasPurchasedBy(auth()->user()), 403);
+        $user = $request->user();
 
-        // Prevent duplicate reviews
+        // Get the order belonging to this user
+        $order = Order::where('user_id', $user->id)
+            ->findOrFail($request->query('order'));
+
+        // Check whether the product was purchased in this completed order
+        abort_unless($product->wasPurchasedBy($user, $order->id), 403);
+
+        // Prevent duplicate reviews for the same product and order
         $existingReview = $product->reviews()
-            ->where('user_id', auth()->id())
+            ->where('user_id', $user->id)
+            ->where('order_id', $order->id)
             ->exists();
 
         abort_if($existingReview, 403);
 
-        return view('reviews.create', compact('product'));
+        return view('reviews.create', compact('product', 'order'));
     }
 
     // Store a new review
@@ -29,21 +37,24 @@ class ReviewController extends Controller
     {
         $user = $request->user();
 
-        // Check purchase eligibility
-        if (! $product->wasPurchasedBy($user)) {
-            return back()->withErrors([
-                'review' => 'Only customers who bought this product can review it.'
-            ]);
-        }
+        // Get the order belonging to this user
+        $request->validate([
+            'order_id' => ['required', 'integer'],
+        ]);
 
-        // Prevent duplicate reviews
+        $order = Order::where('user_id', $user->id)
+            ->findOrFail($request->order_id);
+
+        // Check purchase eligibility for this specific order
+        abort_unless($product->wasPurchasedBy($user, $order->id), 403);
+
+        // Prevent duplicate reviews for the same product and order
         $existingReview = $product->reviews()
             ->where('user_id', $user->id)
+            ->where('order_id', $order->id)
             ->exists();
 
-        if ($existingReview) {
-            abort(403);
-        }
+        abort_if($existingReview, 403);
 
         $data = $request->validate([
             'rating'  => ['required', 'integer', 'between:1,5'],
@@ -52,6 +63,7 @@ class ReviewController extends Controller
 
         $product->reviews()->create([
             'user_id' => $user->id,
+            'order_id' => $order->id,
             ...$data,
         ]);
 
@@ -68,10 +80,18 @@ class ReviewController extends Controller
         // Only the review owner can edit
         abort_unless($review->user_id === auth()->id(), 403);
 
-        // Check purchase eligibility
-        abort_unless($product->wasPurchasedBy(auth()->user()), 403);
+        // Ensure the review is linked to a valid order
+        abort_unless($review->order_id, 403);
 
-        return view('reviews.edit', compact('product', 'review'));
+        // Check purchase eligibility for the original order
+        abort_unless(
+            $product->wasPurchasedBy(auth()->user(), $review->order_id),
+            403
+        );
+
+        $order = Order::findOrFail($review->order_id);
+
+        return view('reviews.edit', compact('product', 'review', 'order'));
     }
 
     // Update an existing review
@@ -83,8 +103,14 @@ class ReviewController extends Controller
         // Only the review owner can update
         abort_unless($review->user_id === $request->user()->id, 403);
 
-        // Check purchase eligibility
-        abort_unless($product->wasPurchasedBy($request->user()), 403);
+        // Ensure the review is linked to a valid order
+        abort_unless($review->order_id, 403);
+
+        // Check purchase eligibility for the original order
+        abort_unless(
+            $product->wasPurchasedBy($request->user(), $review->order_id),
+            403
+        );
 
         $data = $request->validate([
             'rating'  => ['required', 'integer', 'between:1,5'],

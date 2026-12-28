@@ -63,6 +63,7 @@
         </div>
 
         <form action="{{ route('reviews.store', $product) }}" method="POST">
+            <input type="hidden" name="order_id" value="{{ $order->id }}">
             @csrf
 
             {{-- Rating --}}
