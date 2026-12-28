@@ -59,7 +59,23 @@
                                     @if ($item->product)
                                         <a href="{{ route('products.show', $item->product) }}" class="fw-semibold text-decoration-none">{{ $item->product_name }}</a>
                                         @if ($order->status === 'completed')
-                                            <a href="{{ route('products.show', $item->product) }}#reviews" class="d-block small">Write a review</a>
+                                            @php
+                                                $review = $item->product->reviews()
+                                                    ->where('user_id', auth()->id())
+                                                    ->first();
+                                            @endphp
+
+                                            @if ($review)
+                                                <a href="{{ route('reviews.edit', [$item->product, $review]) }}"
+                                                class="d-block small">
+                                                    Update review
+                                                </a>
+                                            @else
+                                                <a href="{{ route('reviews.create', $item->product) }}"
+                                                class="d-block small">
+                                                    Write a review
+                                                </a>
+                                            @endif
                                         @endif
                                     @else
                                         <span class="fw-semibold">{{ $item->product_name }}</span>

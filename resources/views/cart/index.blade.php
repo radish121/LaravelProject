@@ -38,8 +38,8 @@
       <div class="card text-center py-5 px-3" style="border: 1px solid #e5e7eb;">
         <p class="text-secondary mb-3">Your shopping cart is currently empty.</p>
         <div>
-          <a href="{{ route('product.catalogue') }}" style="padding: 0.65rem 4rem;" class="btn btn-dark rounded-pill">
-              Browse Products
+          <a href="{{ route('product.catalogue') }}" class="btn btn-dark px-4">
+            Browse Products
           </a>
         </div>
       </div>
@@ -52,7 +52,7 @@
                 <th class="py-3 px-4">Product</th>
                 <th class="py-3 px-3">Size</th>
                 <th class="py-3 px-3">Price</th>
-                <th class="py-3 px-3">Quantity</th>
+                <th class="py-3 px-3 text-center">Quantity</th>
                 <th class="py-3 px-3">Total</th>
                 <th class="py-3 px-4 text-end">Action</th>
               </tr>
@@ -77,17 +77,20 @@
                   <td class="py-3 px-3">{{ $item['size'] }}</td>
                   <td class="py-3 px-3">RM {{ number_format($item['unit_price'], 2) }}</td>
                   <td class="py-3 px-3">
-                    <form action="{{ route('cart.update', $item['key']) }}" method="POST" class="d-flex align-items-center gap-2">
+                    <form action="{{ route('cart.update', $item['key']) }}" method="POST"
+                          class="d-flex align-items-center justify-content-center gap-2">
                       @csrf
                       @method('PATCH')
-                      <input type="number"
-                             name="quantity"
-                             min="0"
-                             @if(!is_null($item['max_stock'])) max="{{ $item['max_stock'] }}" @endif
-                             value="{{ $item['quantity'] }}"
-                             class="form-control form-control-sm"
-                             style="width: 80px;">
-                      <button type="submit" class="btn btn-sm btn-outline-secondary">Update</button>
+
+                      <button type="submit"name="quantity" value="{{ $item['quantity'] - 1 }}"  class="btn btn-sm btn-outline-secondary"
+                              style="width: 32px; height: 32px;" aria-label="Decrease quantity">
+                        -
+                      </button>
+                      <span class="text-center" style="min-width: 24px;">{{ $item['quantity'] }}</span>
+                      <button type="submit" name="quantity" value="{{ $item['quantity'] + 1 }}" class="btn btn-sm btn-outline-secondary"
+                              style="width: 32px; height: 32px;" aria-label="Increase quantity" @disabled($item['quantity'] >= min($item['max_stock'] ?? 99, 99))>
+                        +
+                      </button>
                     </form>
                   </td>
                   <td class="py-3 px-3 fw-semibold">RM {{ number_format($item['line_total'], 2) }}</td>

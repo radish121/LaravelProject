@@ -100,13 +100,6 @@
       </a>
     </div>
 
-    @if (session('success'))
-      <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-    @error('status')
-      <div class="alert alert-danger">{{ $message }}</div>
-    @enderror
-
     <div class="panel">
 
       {{-- status tabs + search --}}

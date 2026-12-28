@@ -23,9 +23,9 @@
     /* Product image */
     .pd-image-frame {
         width: 100%;
-        max-width: 500px;
+        max-width: 480px;
         aspect-ratio: 1 / 1;
-        background-color: #f8f9fa;
+        background-color: #f0eeee;
         border-radius: 12px;
         overflow: hidden;
         margin: 0 auto;
@@ -45,7 +45,7 @@
 
     @media (max-width: 767.98px) {
         .pd-image-frame {
-            max-width: 420px;
+            max-width: 370px;
         }
 
         .pd-image-frame img {
@@ -67,7 +67,7 @@
 
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ url('/') }}">Home</a></li>
+            <li class="breadcrumb-item"><a  class="text-dark " href="{{ route('product.catalogue')}}">Products</a></li>
             <li class="breadcrumb-item">{{ $product->category->name }}</li>
             <li class="breadcrumb-item active" aria-current="page">{{ $product->name }}</li>
         </ol>
@@ -213,37 +213,7 @@
                             <a href="{{ route('login') }}">Log in</a> to review products you've bought.
                         </p>
                     @else
-                        @if ($canReview)
-                            <form action="{{ route('reviews.store', $product) }}" method="POST">
-                                @csrf
-                                <h3 class="h6">{{ $myReview ? 'Edit your review' : 'Write a review' }}</h3>
-
-                                @error('review') <div class="alert alert-danger py-2 small">{{ $message }}</div> @enderror
-
-                                <fieldset class="mb-3">
-                                    <legend class="fs-6">Rating</legend>
-                                    <div class="d-flex flex-wrap gap-1">
-                                        @for ($i = 1; $i <= 5; $i++)
-                                            <input type="radio" class="btn-check" name="rating" id="rating{{ $i }}"
-                                                   value="{{ $i }}" autocomplete="off"
-                                                   @checked((int) old('rating', $myReview?->rating) === $i) required>
-                                            <label class="btn btn-outline-warning btn-sm" for="rating{{ $i }}">{{ $i }} ★</label>
-                                        @endfor
-                                    </div>
-                                    @error('rating') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
-                                </fieldset>
-
-                                <div class="mb-3">
-                                    <label for="comment" class="form-label">Comment (optional)</label>
-                                    <textarea id="comment" name="comment" rows="4" maxlength="1000"
-                                              class="form-control @error('comment') is-invalid @enderror"
-                                              placeholder="How is the fit and quality?">{{ old('comment', $myReview?->comment) }}</textarea>
-                                    @error('comment') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                                </div>
-
-                                <button type="submit" class="btn pd-btn-navy">{{ $myReview ? 'Update review' : 'Post review' }}</button>
-                            </form>
-                        @else
+                        @if (!$canReview)
                             <p class="small text-secondary">Only customers who have bought this product can review it.</p>
                         @endif
                     @endguest
@@ -266,11 +236,24 @@
 
                             @auth
                                 @if ($review->user_id === auth()->id() || auth()->user()->role === 'admin')
-                                    <form action="{{ route('reviews.destroy', [$product, $review]) }}" method="POST"
-                                          onsubmit="return confirm('Delete this review?')">
-                                        @csrf @method('DELETE')
-                                        <button class="btn btn-link btn-sm text-danger p-0">Delete</button>
-                                    </form>
+                                    <div class="d-flex align-items-center gap-3">
+                                        @if ($review->user_id === auth()->id())
+                                            <a href="{{ route('reviews.edit', [$product, $review]) }}"
+                                            class="btn btn-link btn-sm text-primary p-0">
+                                                Update
+                                            </a>
+                                        @endif
+
+                                        <form action="{{ route('reviews.destroy', [$product, $review]) }}"
+                                            method="POST" class="d-inline-flex align-items-center m-0" onsubmit="return confirm('Delete this review?')">
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button class="btn btn-link btn-sm text-danger p-0">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
                                 @endif
                             @endauth
                         </div>
