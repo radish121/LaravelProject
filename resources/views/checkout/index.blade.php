@@ -23,7 +23,8 @@
 
     <div class="row g-4">
       <div class="col-lg-8">
-        <form action="{{ route('checkout.store') }}" method="POST" class="card border-0 shadow-sm p-4">
+
+        <form action="{{ route('checkout.store') }}" method="POST" class="card p-4" style="border: 1px solid #e5e7eb;">
           @csrf
 
           <h5 class="mb-3">Shipping & Payment Details</h5>
@@ -69,7 +70,7 @@
       </div>
 
       <div class="col-lg-4">
-        <div class="card border-0 shadow-sm p-4">
+        <div class="card p-4" style="border: 1px solid #e5e7eb;">
           <h5 class="mb-3">Order Summary</h5>
 
           <div class="list-group list-group-flush mb-3">
