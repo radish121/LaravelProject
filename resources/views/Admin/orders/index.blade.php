@@ -99,6 +99,9 @@
         <i class="fa-solid fa-arrow-left me-1"></i> Dashboard
       </a>
     </div>
+    @error('status')
+      <div class="alert alert-danger">{{ $message }}</div>
+    @enderror
 
     <div class="panel">
 
