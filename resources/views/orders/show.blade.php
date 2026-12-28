@@ -66,11 +66,15 @@
                                             @endphp
 
                                             @if ($review)
-                                                <a href="{{ route('products.show', $item->product) }}#reviews"
-                                                class="d-block small">Update review</a>
+                                                <a href="{{ route('reviews.edit', [$item->product, $review]) }}"
+                                                class="d-block small">
+                                                    Update review
+                                                </a>
                                             @else
-                                                <a href="{{ route('products.show', $item->product) }}#reviews"
-                                                class="d-block small">Write a review</a>
+                                                <a href="{{ route('reviews.create', $item->product) }}"
+                                                class="d-block small">
+                                                    Write a review
+                                                </a>
                                             @endif
                                         @endif
                                     @else
