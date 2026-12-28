@@ -80,6 +80,10 @@
       </a>
     </div>
 
+    @error('user')
+      <div class="alert alert-danger">{{ $message }}</div>
+    @enderror
+
     <div class="panel">
 
       {{-- search and filters --}}
