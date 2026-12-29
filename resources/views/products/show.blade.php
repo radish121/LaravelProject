@@ -257,6 +257,7 @@
     $cartRoute  = Route::has('cart.add') ? route('cart.add', $product) : null;
     $totalStock = $sizes->sum('stock');
     $firstInStock = $sizes->firstWhere(fn ($s) => $s->stock > 0);
+    $pickedSize   = old('size', $firstInStock?->size);   // keep the chosen size after an error
 @endphp
 
 <div class="container py-5">
@@ -320,6 +321,12 @@
                 <form action="{{ $cartRoute ?? '#' }}" method="POST" class="mt-4">
                     @csrf
 
+                    @if ($errors->hasAny(['quantity', 'size']))
+                        <div class="alert alert-danger" role="alert">
+                            {{ $errors->first('quantity') ?: $errors->first('size') }}
+                        </div>
+                    @endif
+
                     @if ($sizes->isNotEmpty())
                         <fieldset class="mb-3">
                             <legend class="fs-6 fw-semibold">Size</legend>
@@ -331,7 +338,7 @@
                                         value="{{ $stock->size }}"
                                         autocomplete="off"
                                         @disabled($stock->stock < 1)
-                                        @checked($firstInStock && $firstInStock->id === $stock->id)
+                                        @checked($stock->stock > 0 && $pickedSize === $stock->size)
                                         required>
 
                                     <label class="btn pd-btn-outline-navy"
@@ -347,8 +354,8 @@
                         <div>
                             <label for="quantity" class="form-label fw-semibold">Quantity</label>
                             <input id="quantity" type="number" name="quantity"
-                                value="1" min="1" max="10000"
-                                class="form-control" style="width: 6rem;">
+                                value="{{ old('quantity', 1) }}" min="1" max="10000"
+                                class="form-control @error('quantity') is-invalid @enderror" style="width: 6rem;">
                         </div>
 
                         <span class="pb-2 {{ $totalStock > 0 ? 'text-success' : 'text-danger' }}">
