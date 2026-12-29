@@ -105,7 +105,7 @@ class AdminDashboardController extends Controller
         return [
             'sales'   => $sales,
             'orders'  => Order::whereBetween('created_at', [$from, $to])->count(),
-            'pending' => Order::where('status', 'pending')->whereBetween('created_at', [$from, $to])->count(),
+            'pending' => \App\Models\CartItem::whereBetween('updated_at', [$from, $to])->distinct()->count('user_id'),
             'avg'     => $paidCount ? $sales / $paidCount : 0,
         ];
     }

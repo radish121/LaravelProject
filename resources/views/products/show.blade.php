@@ -4,57 +4,253 @@
 
 @push('styles')
 <style>
-  .pd-btn-navy {
-    --bs-btn-color:#fff; --bs-btn-bg:#364457; --bs-btn-border-color:#364457;
-    --bs-btn-hover-color:#fff; --bs-btn-hover-bg:#2a3645; --bs-btn-hover-border-color:#2a3645;
-    --bs-btn-active-color:#fff; --bs-btn-active-bg:#2a3645; --bs-btn-active-border-color:#2a3645;
-    --bs-btn-disabled-color:#fff; --bs-btn-disabled-bg:#364457; --bs-btn-disabled-border-color:#364457;
+  :root {
+    --pd-ink: #0f172a;
+    --pd-ink-soft: #334155;
+    --pd-muted: #64748b;
+    --pd-accent: #2563eb;
+    --pd-accent-hover: #1d4ed8;
+    --pd-surface: #ffffff;
+    --pd-surface-subtle: #f8fafc;
+    --pd-surface-elevated: #f1f5f9;
+    --pd-border: rgba(15, 23, 42, 0.08);
+    --pd-border-accent: rgba(37, 99, 235, 0.28);
+    --pd-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .pd-btn-outline-navy {
-    --bs-btn-color:#364457; --bs-btn-border-color:#364457;
-    --bs-btn-hover-color:#fff; --bs-btn-hover-bg:#364457; --bs-btn-hover-border-color:#364457;
-    --bs-btn-active-color:#fff; --bs-btn-active-bg:#364457; --bs-btn-active-border-color:#364457;
-    --bs-btn-disabled-color:#adb5bd; --bs-btn-disabled-border-color:#dee2e6;
-  }
-  .pd-pills .nav-link { color:#364457; }
-  .pd-pills .nav-link.active { background:#364457; color:#fff; }
-  .pd-link { color:#364457; font-weight:600; }
 
-    /* Product image */
+  /* Navy buttons upgraded to modern pill/rounded controls */
+  .pd-btn-navy {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--pd-ink);
+    --bs-btn-border-color: var(--pd-ink);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--pd-accent);
+    --bs-btn-hover-border-color: var(--pd-accent);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--pd-accent-hover);
+    --bs-btn-active-border-color: var(--pd-accent-hover);
+    --bs-btn-disabled-color: rgba(255, 255, 255, 0.7);
+    --bs-btn-disabled-bg: #94a3b8;
+    --bs-btn-disabled-border-color: #94a3b8;
+    border-radius: 999px;
+    padding-top: 0.72rem;
+    padding-bottom: 0.72rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    transition: transform 0.3s var(--pd-ease), box-shadow 0.3s var(--pd-ease), background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .pd-btn-navy:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -4px rgba(37, 99, 235, 0.32);
+  }
+
+  .pd-btn-outline-navy {
+    --bs-btn-color: var(--pd-ink-soft);
+    --bs-btn-border-color: var(--pd-border);
+    --bs-btn-hover-color: var(--pd-ink);
+    --bs-btn-hover-bg: #eff6ff;
+    --bs-btn-hover-border-color: var(--pd-border-accent);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--pd-ink);
+    --bs-btn-active-border-color: var(--pd-ink);
+    --bs-btn-disabled-color: #cbd5e1;
+    --bs-btn-disabled-border-color: rgba(15, 23, 42, 0.05);
+    background: var(--pd-surface-subtle);
+    border-radius: 12px;
+    min-width: 3.1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all 0.25s var(--pd-ease);
+  }
+
+  .btn-check:checked + .pd-btn-outline-navy {
+    background: var(--pd-ink);
+    border-color: var(--pd-ink);
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
+  }
+
+  .pd-pills .nav-link {
+    color: var(--pd-ink-soft);
+    border-radius: 999px;
+  }
+
+  .pd-pills .nav-link.active {
+    background: var(--pd-ink);
+    color: #fff;
+  }
+
+  .pd-link {
+    color: var(--pd-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .pd-link:hover {
+    color: var(--pd-accent-hover);
+    text-decoration: underline;
+  }
+
+  /* Breadcrumb polish */
+  .breadcrumb {
+    font-size: 0.85rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .breadcrumb a {
+    text-decoration: none;
+    color: var(--pd-muted) !important;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--pd-accent) !important;
+  }
+
+  /* Product image studio frame */
+  .pd-image-frame {
+    position: relative;
+    width: 100%;
+    max-width: 490px;
+    aspect-ratio: 1 / 1;
+    background:
+      radial-gradient(circle at 50% 35%, #ffffff 0%, var(--pd-surface-elevated) 100%);
+    border: 1px solid var(--pd-border);
+    border-radius: 28px;
+    overflow: hidden;
+    margin: 0 auto;
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.03),
+      0 16px 36px -12px rgba(15, 23, 42, 0.08);
+    transition: border-color 0.35s ease, box-shadow 0.4s var(--pd-ease);
+  }
+
+  .pd-image-frame:hover {
+    border-color: var(--pd-border-accent);
+    box-shadow:
+      0 4px 12px rgba(15, 23, 42, 0.04),
+      0 24px 44px -12px rgba(37, 99, 235, 0.14);
+  }
+
+  .pd-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 3.25rem;
+    filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.1));
+    transition: transform 0.5s var(--pd-ease);
+  }
+
+  .pd-image-frame:hover img {
+    transform: scale(1.05);
+  }
+
+  /* Product details panel */
+  
+  .pd-details {
+    height: 100%;
+    padding-top: 0.25rem;
+    
+  }
+
+  .pd-details .h2 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: var(--pd-ink);
+  }
+
+  .pd-details .h3 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--pd-ink);
+  }
+
+  .pd-details form .form-control {
+    border-radius: 12px;
+    border-color: var(--pd-border);
+    background-color: var(--pd-surface-subtle);
+    font-weight: 600;
+    color: var(--pd-ink);
+  }
+
+  .pd-details form .form-control:focus {
+    background-color: #fff;
+    border-color: var(--pd-accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  }
+
+  /* Reviews section */
+  #reviews {
+    border-top-color: var(--pd-border) !important;
+  }
+
+  #reviews .h5 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--pd-ink);
+  }
+
+  #reviews .col-lg-4 {
+    background: var(--pd-surface-subtle);
+    border: 1px solid var(--pd-border);
+    border-radius: 24px;
+    padding: 1.75rem;
+    align-self: flex-start;
+  }
+
+  #reviews .progress {
+    background-color: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  #reviews .progress-bar.bg-warning {
+    background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%) !important;
+    border-radius: 999px;
+  }
+
+  #reviews article {
+    background: var(--pd-surface);
+    border: 1px solid var(--pd-border);
+    border-bottom-width: 1px !important;
+    border-radius: 20px;
+    padding: 1.25rem 1.4rem;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  }
+
+  @media (max-width: 767.98px) {
     .pd-image-frame {
-        width: 100%;
-        max-width: 480px;
-        aspect-ratio: 1 / 1;
-        background-color: #f0eeee;
-        border-radius: 12px;
-        overflow: hidden;
-        margin: 0 auto;
+      max-width: 370px;
+      border-radius: 22px;
     }
 
     .pd-image-frame img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        padding: 4rem;
+      padding: 1.25rem;
     }
 
-    /* Product details */
-    .pd-details {
-        height: 100%;
+    #reviews .col-lg-4 {
+      padding: 1.35rem;
+      border-radius: 20px;
     }
+  }
 
-    @media (max-width: 767.98px) {
-        .pd-image-frame {
-            max-width: 370px;
-        }
-
-        .pd-image-frame img {
-            padding: 1rem;
-        }
+  @media (prefers-reduced-motion: reduce) {
+    .pd-btn-navy,
+    .pd-btn-outline-navy,
+    .pd-image-frame,
+    .pd-image-frame img,
+    .breadcrumb a {
+      transition: none;
+      transform: none !important;
     }
+  }
 </style>
 @endpush
-
 
 @section('content')
 @php
@@ -151,7 +347,7 @@
                         <div>
                             <label for="quantity" class="form-label fw-semibold">Quantity</label>
                             <input id="quantity" type="number" name="quantity"
-                                value="1" min="1" max="10"
+                                value="1" min="1" max="10000"
                                 class="form-control" style="width: 6rem;">
                         </div>
 

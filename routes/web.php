@@ -111,7 +111,7 @@ Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
             'stats' => [
                 'users'    => User::where('role', 'customer')->count(),
                 'orders'   => Order::count(),
-                'pending'  => Order::where('status', 'pending')->count(),
+                'pending'  => \App\Models\CartItem::distinct()->count('user_id'),
                 'products' => Product::count(),
             ],
         ]);

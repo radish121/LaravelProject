@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\CartItem;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -35,7 +36,16 @@ public function index(Request $request)
         ->groupBy('status')
         ->pluck('total', 'status');
 
+    // pending = carts not checked out yet, one per customer
+    $carts = CartItem::with(['user', 'product'])
+        ->when($q !== '', fn ($query) => $query->whereHas('user', fn ($u) => $u
+            ->where(fn ($w) => $w->where('name', 'like', "%{$q}%")->orWhere('email', 'like', "%{$q}%"))))
+        ->latest('updated_at')
+        ->get()
+        ->groupBy('user_id');
+
     return view('Admin.orders.index', [
+        'carts'    => $carts,
         'orders'   => $orders,
         'statuses' => Order::STATUSES,
         'current'  => $status,
@@ -50,14 +60,14 @@ public function index(Request $request)
 
         return view('Admin.orders.show', [
             'order'    => $order,
-            'statuses' => Order::STATUSES,
+            'statuses' => array_diff(Order::STATUSES, ['pending']),
         ]);
     }
 
     public function updateStatus(Request $request, Order $order)
     {
         $data = $request->validate([
-            'status' => ['required', Rule::in(Order::STATUSES)],
+            'status' => ['required', Rule::in(array_diff(Order::STATUSES, ['pending']))],
         ]);
 
         $order->update($data);

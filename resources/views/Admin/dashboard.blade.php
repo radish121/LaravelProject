@@ -299,7 +299,7 @@
             </div>
         </div>
 
-        <div class="col-6 col-lg-3">
+      {{--  <div class="col-6 col-lg-3">
             <div class="stat-card">
                 <div class="stat-top">
                     <p class="stat-label">Pending Orders</p>
@@ -309,7 +309,7 @@
                 </div>
                 <p class="stat-value">{{ $stats['pending'] }}</p>
             </div>
-        </div>
+        </div> --}}
 
         <div class="col-6 col-lg-3">
             <div class="stat-card">

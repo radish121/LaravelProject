@@ -15,7 +15,7 @@ use Illuminate\View\View;
 class CheckoutController extends Controller
 {
     private const SESSION_KEY = 'cart';
-    private const SHIPPING_FEE = 5.00;
+    public const SHIPPING_FEE = 5.00;
 
     public function index(Request $request): View|RedirectResponse
     {
@@ -52,7 +52,7 @@ class CheckoutController extends Controller
             'shipping_name'    => ['required', 'string', 'max:150'],
             'shipping_phone'   => ['required', 'string', 'regex:/^[0-9+\-\s]{8,20}$/'],
             'shipping_address' => ['required', 'string', 'max:500'],
-            'payment_method'   => ['required', 'string', 'in:fpx,card,e_wallet,cod'],
+            'payment_method'   => ['required', 'string', 'in:fpx,card,e_wallet'],
         ]);
 
         $user = $request->user();
@@ -112,12 +112,9 @@ class CheckoutController extends Controller
                 $shippingFee = self::SHIPPING_FEE;
                 $total = $subtotal + $shippingFee;
 
-                // Change 'paid' to 'pending' if your team wants admin approval before marking paid.
-                $status = $validated['payment_method'] === 'cod' ? 'pending' : 'paid';
-
                 $order = Order::create([
                     'user_id' => $user->id,
-                    'status' => $status,
+                    'status' => 'paid',
                     'total' => $total,
                     'shipping_name' => $validated['shipping_name'],
                     'shipping_phone' => $validated['shipping_phone'],
@@ -143,6 +140,13 @@ class CheckoutController extends Controller
         } catch (ValidationException $e) {
             return redirect()->route('cart.index')->withErrors($e->errors());
         }
+
+        // remember the shipping details for next time
+        $user->update([
+            'name'    => $validated['shipping_name'],
+            'phone'   => $validated['shipping_phone'],
+            'address' => $validated['shipping_address'],
+        ]);
 
         session()->forget(self::SESSION_KEY);
 

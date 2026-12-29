@@ -12,3 +12,12 @@
 .footer{
     background-color: #D7E8FF;
 }
+.navbar .nav-link {
+    transition: color .2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible,
+.navbar .nav-link.active {
+    color: #2563eb !important;
+}

@@ -2,130 +2,91 @@
 
 @section('title', 'Shopping Cart - UTHM MerchHub')
 
+@push('styles')
+  @include('partials.shop-styles')
+  <style>
+    .qty { display: inline-flex; align-items: center; border: 1px solid #d8dee8; border-radius: 999px; }
+    .qty button { background: none; border: 0; width: 36px; height: 36px; font-weight: 600; }
+    .qty button:disabled { opacity: .3; }
+    .qty span { min-width: 32px; text-align: center; font-weight: 600; }
+  </style>
+@endpush
+
 @section('content')
-  <div class="container py-5 px-4">
-    <div class="d-flex justify-content-between align-items-center gap-2 mb-4">
-      <h2 class="mb-0">Shopping Cart</h2>
-      <a href="{{ route('product.catalogue') }}" class="text-decoration-none fw-semibold" style="color: #364457;">
-        Continue Shopping
-      </a>
-    </div>
-
-    {{-- @if (session('success'))
-      <div class="alert alert-success" role="alert">
-        {{ session('success') }}
-      </div>
-    @endif --}}
-
-        @if (session('warning'))
-      <div class="alert alert-warning" role="alert">
-        {{ session('warning') }}
-      </div>
-    @endif
-
-
-    @if ($errors->any())
-      <div class="alert alert-danger" role="alert">
-        <ul class="mb-0 ps-3">
-          @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
-          @endforeach
-        </ul>
-      </div>
-    @endif
-
-    @if (empty($items))
-      <div class="card text-center py-5 px-3" style="border: 1px solid #e5e7eb;">
-        <p class="text-secondary mb-3">Your shopping cart is currently empty.</p>
-        <div>
-          <a href="{{ route('product.catalogue') }}" class="btn btn-dark px-4">
-            Browse Products
-          </a>
-        </div>
-      </div>
-    @else
-      <div class="card border-0 shadow-sm overflow-hidden">
-        <div class="table-responsive">
-          <table class="table align-middle mb-0">
-            <thead class="table-light">
-              <tr>
-                <th class="py-3 px-4">Product</th>
-                <th class="py-3 px-3">Size</th>
-                <th class="py-3 px-3">Price</th>
-                <th class="py-3 px-3 text-center">Quantity</th>
-                <th class="py-3 px-3">Total</th>
-                <th class="py-3 px-4 text-end">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              @foreach ($items as $item)
-                <tr>
-                  <td class="py-3 px-4">
-                    <div class="d-flex align-items-center gap-3">
-                      @if ($item['product']->image_url)
-                        <img src="{{ $item['product']->image_url }}"
-                             alt="{{ $item['product']->name }}"
-                             class="rounded border"
-                             style="width: 56px; height: 56px; object-fit: cover;">
-                      @endif
-                      <a href="{{ route('products.show', $item['product']) }}"
-                         class="fw-semibold text-dark text-decoration-none">
-                        {{ $item['product']->name }}
-                      </a>
-                    </div>
-                  </td>
-                  <td class="py-3 px-3">{{ $item['size'] }}</td>
-                  <td class="py-3 px-3">RM {{ number_format($item['unit_price'], 2) }}</td>
-                  <td class="py-3 px-3">
-                    <form action="{{ route('cart.update', $item['key']) }}" method="POST"
-                          class="d-flex align-items-center justify-content-center gap-2">
-                      @csrf
-                      @method('PATCH')
-
-                      <button type="submit"name="quantity" value="{{ $item['quantity'] - 1 }}"  class="btn btn-sm btn-outline-secondary"
-                              style="width: 32px; height: 32px;" aria-label="Decrease quantity">
-                        -
-                      </button>
-                      <span class="text-center" style="min-width: 24px;">{{ $item['quantity'] }}</span>
-                      <button type="submit" name="quantity" value="{{ $item['quantity'] + 1 }}" class="btn btn-sm btn-outline-secondary"
-                              style="width: 32px; height: 32px;" aria-label="Increase quantity" @disabled($item['quantity'] >= min($item['max_stock'] ?? 99, 99))>
-                        +
-                      </button>
-                    </form>
-                  </td>
-                  <td class="py-3 px-3 fw-semibold">RM {{ number_format($item['line_total'], 2) }}</td>
-                  <td class="py-3 px-4 text-end">
-                    <form action="{{ route('cart.destroy', $item['key']) }}" method="POST" class="d-inline">
-                      @csrf
-                      @method('DELETE')
-                      <button type="submit" class="btn btn-sm btn-link text-danger text-decoration-none p-0">
-                        Remove
-                      </button>
-                    </form>
-                  </td>
-                </tr>
-              @endforeach
-            </tbody>
-          </table>
-        </div>
-
-        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 bg-light px-4 py-3 border-top">
-          <div class="fs-6">
-            Subtotal: <strong class="fs-5">RM {{ number_format($subtotal, 2) }}</strong>
-          </div>
-          <div class="d-flex gap-2">
-            @auth
-              <a href="{{ route('checkout.index') }}" class="btn btn-dark px-4">
-                Proceed to Checkout
-              </a>
-            @else
-              <a href="{{ route('login') }}" class="btn btn-dark px-4">
-                Log in to Checkout
-              </a>
-            @endauth
-          </div>
-        </div>
-      </div>
-    @endif
+<div class="container shop py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Shopping Cart</h1>
+    <a href="{{ route('product.catalogue') }}" class="shop-link">&larr; Continue Shopping</a>
   </div>
+
+  @if (session('warning'))
+    <div class="alert alert-warning">{{ session('warning') }}</div>
+  @endif
+  @if ($errors->any())
+    <div class="alert alert-danger">
+      @foreach ($errors->all() as $error)<div>{{ $error }}</div>@endforeach
+    </div>
+  @endif
+
+  @if (empty($items))
+    <div class="shop-card text-center py-5">
+      <p class="text-secondary">Your shopping cart is currently empty.</p>
+      <a href="{{ route('product.catalogue') }}" class="shop-btn d-inline-block w-auto px-4">Browse Products</a>
+    </div>
+  @else
+    @php
+      $shippingFee = \App\Http\Controllers\CheckoutController::SHIPPING_FEE;
+      $count = array_sum(array_column($items, 'quantity'));
+    @endphp
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-8">
+        <div class="shop-card">
+          @foreach ($items as $item)
+            <div class="shop-row d-flex gap-3">
+              <img src="{{ $item['product']->image_url }}" alt="{{ $item['product']->name }}" class="shop-thumb">
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between gap-2">
+                  <a href="{{ route('products.show', $item['product']) }}" class="shop-link">{{ $item['product']->name }}</a>
+                  <span class="fw-bold text-nowrap">RM {{ number_format($item['line_total'], 2) }}</span>
+                </div>
+                <div class="small text-secondary">Size: {{ $item['size'] }}</div>
+                <div class="small text-secondary">RM {{ number_format($item['unit_price'], 2) }} each</div>
+                @if ($item['max_stock'] !== null && $item['max_stock'] <= 5)
+                  <div class="small mt-1" style="color:#a86008;">Only {{ $item['max_stock'] }} left</div>
+                @endif
+
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <form action="{{ route('cart.update', $item['key']) }}" method="POST" class="qty">
+                    @csrf @method('PATCH')
+                    <button name="quantity" value="{{ $item['quantity'] - 1 }}" aria-label="Decrease quantity" @disabled($item['quantity'] <= 1)>&minus;</button>
+                    <span>{{ $item['quantity'] }}</span>
+                    <button name="quantity" value="{{ $item['quantity'] + 1 }}" aria-label="Increase quantity" @disabled($item['quantity'] >= min($item['max_stock'] ?? 99, 99))>+</button>
+                  </form>
+                  <form action="{{ route('cart.destroy', $item['key']) }}" method="POST">
+                    @csrf @method('DELETE')
+                    <button class="btn btn-sm btn-link text-danger text-decoration-none p-0"><i class="bi bi-trash"></i> Remove</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          @endforeach
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="shop-card">
+          <div class="shop-title mb-3">Order Summary</div>
+          <div class="shop-line"><span>Subtotal ({{ $count }} {{ $count === 1 ? 'item' : 'items' }})</span><span>RM {{ number_format($subtotal, 2) }}</span></div>
+          <div class="shop-line"><span>Shipping Fee</span><span>RM {{ number_format($shippingFee, 2) }}</span></div>
+          <div class="shop-total mb-4"><span>Total</span><span>RM {{ number_format($subtotal + $shippingFee, 2) }}</span></div>
+          @auth
+            <a href="{{ route('checkout.index') }}" class="shop-btn">Proceed to Checkout</a>
+          @else
+            <a href="{{ route('login') }}" class="shop-btn">Log in to Checkout</a>
+          @endauth
+        </div>
+      </div>
+    </div>
+  @endif
+</div>
 @endsection
