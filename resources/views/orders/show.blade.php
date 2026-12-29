@@ -76,8 +76,9 @@
       </div>
 
       <div class="shop-card mt-4">
-        <div class="shop-title mb-3">Shipping Address</div>
+        <div class="shop-title mb-3">Shipping Details</div>
         <div class="fw-semibold">{{ $order->shipping_name }}</div>
+        <div class="text-secondary" style="white-space: pre-line;">{{ $order->shipping_phone }}</div>
         <div class="text-secondary" style="white-space: pre-line;">{{ $order->shipping_address }}</div>
       </div>
     </div>
