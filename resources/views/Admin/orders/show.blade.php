@@ -52,7 +52,7 @@
           <h5>Customer</h5>
           <p class="mb-1">{{ $order->shipping_name ?? ($order->user->name ?? '—') }}</p>
           <p class="mb-1">{{ $order->user->email ?? 'Deleted user' }}</p>
-          <p class="mb-1">{{ $order->user->phone ?? '' }}</p>
+          <p class="mb-1">{{ $order->shipping_phone ?? '' }}</p>
           <p class="text-muted small mb-1">{{ $order->shipping_address ?? 'No shipping address' }}</p>
           <p class="small mb-1">Payment: {{ $order->payment_method ?? '—' }}</p>
           <p class="small mb-0">Shipping fee: RM{{ number_format($order->shipping_fee, 2) }}</p>
