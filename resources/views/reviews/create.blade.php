@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Write a Review')
@@ -11,6 +10,29 @@
         margin: 0 auto;
     }
 
+    /* Same look as the cards on the order page */
+    .soft-card {
+        background: #fff;
+        border: 1px solid #e3e8ef;
+        border-radius: 1.25rem;
+        box-shadow: 0 1px 3px rgba(15,23,42,.05);
+        padding: 2rem;
+    }
+    .back-link {
+        color: #2f3b4f;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        color: #364457;
+    }
+
+    .review-title {
+        color: #1f2a3d;
+        font-weight: 700;
+    }
+
     .pd-btn-navy {
         --bs-btn-color:#fff;
         --bs-btn-bg:#364457;
@@ -20,12 +42,21 @@
         --bs-btn-hover-border-color:#2a3645;
     }
 
+    .review-card .btn {
+        border-radius: .6rem;
+    }
+
+    .review-card .form-control {
+        border-color: #e2e6ea;
+        border-radius: .75rem;
+    }
+
     .review-product-image {
         width: 75px;
         height: 75px;
         object-fit: contain;
-        background: #f0eeee;
-        border-radius: 8px;
+        background: #f1f4f8;
+        border-radius: 12px;
         padding: 8px;
     }
 </style>
@@ -36,15 +67,15 @@
 
     <div class="review-card">
 
-        <a href="{{  url()->previous() }}"
-           class="small text-decoration-none">
+        <a href="{{ url()->previous() }}"
+           class="back-link small">
             &larr; Back to my order
         </a>
 
-        <h1 class="h3 mt-3 mb-4">Write a Review</h1>
+        <h1 class="h2 review-title mt-4 mb-4">Write a Review</h1>
 
         {{-- Product summary --}}
-        <div class="d-flex align-items-center gap-3 p-3 border rounded mb-4">
+        <div class="soft-card d-flex align-items-center gap-3 mb-4">
             @if ($product->image_url)
                 <img src="{{ $product->image_url }}"
                      alt="{{ $product->name }}"
@@ -62,9 +93,11 @@
             </div>
         </div>
 
-        <form action="{{ route('reviews.store', $product) }}" method="POST">
-            <input type="hidden" name="order_id" value="{{ $order->id }}">
+        <form class="soft-card"
+            action="{{ route('reviews.store', $product) }}"
+            method="POST">
             @csrf
+            <input type="hidden" name="order_id" value="{{ $order->id }}">
 
             {{-- Rating --}}
             <fieldset class="mb-4">
@@ -94,7 +127,7 @@
             </fieldset>
 
             {{-- Comment --}}
-            <div class="mb-4">
+            <div>
                 <label for="comment" class="form-label fw-semibold">
                     Your review
                     <span class="text-muted fw-normal">(Optional)</span>
@@ -113,12 +146,12 @@
             </div>
 
             @error('review')
-                <div class="alert alert-danger py-2 small">
+                <div class="alert alert-danger py-2 small mt-3 mb-0">
                     {{ $message }}
                 </div>
             @enderror
 
-            <div class="d-flex gap-2">
+            <div class="d-flex gap-2 mt-4">
                 <a href="{{ route('products.show', $product) }}"
                    class="btn btn-outline-secondary">
                     Cancel
