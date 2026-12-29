@@ -33,16 +33,22 @@
         <div class="row g-3">
           <div class="col-md-6">
             <label for="shipping_name" class="form-label">Recipient Name</label>
-            <input type="text" id="shipping_name" name="shipping_name" class="form-control" required maxlength="100" value="{{ old('shipping_name', $user->name) }}">
+            <input type="text" id="shipping_name" name="shipping_name" class="form-control" required maxlength="100" value="{{ old('shipping_name') }}">
           </div>
           <div class="col-md-6">
             <label for="shipping_phone" class="form-label">Phone Number</label>
-            <input type="tel" id="shipping_phone" name="shipping_phone" class="form-control" required maxlength="20" placeholder="e.g. 012-3456789" value="{{ old('shipping_phone', $user->phone) }}">
+            <input type="tel" id="shipping_phone" name="shipping_phone" class="form-control" required maxlength="20" placeholder="e.g. 012-3456789" value="{{ old('shipping_phone') }}">
           </div>
           <div class="col-12">
             <label for="shipping_address" class="form-label">Shipping Address</label>
-            <textarea id="shipping_address" name="shipping_address" rows="3" class="form-control" required maxlength="500">{{ old('shipping_address', $user->address) }}</textarea>
-            <div class="form-text">Your details will be saved to your profile for next time.</div>
+            <textarea id="shipping_address" name="shipping_address" rows="3" class="form-control" required maxlength="500">{{ old('shipping_address') }}</textarea>
+            <div class="d-flex justify-content-end mt-2">
+              <button type="button" id="use-profile" class="btn btn-outline-secondary btn-sm rounded-pill px-3"
+                data-name="{{ $user->name }}" data-phone="{{ $user->phone }}" data-address="{{ $user->address }}"
+                @disabled(! $user->name && ! $user->phone && ! $user->address)>
+                <i class="fa-solid fa-user me-1"></i>Use profile details
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -85,4 +91,13 @@
     </div>
   </div>
 </div>
+<script>
+  document.getElementById('use-profile').addEventListener('click', function () {
+    ['name', 'phone', 'address'].forEach((field) => {
+      if (this.dataset[field]) {
+        document.getElementById('shipping_' + field).value = this.dataset[field];
+      }
+    });
+  });
+</script>
 @endsection
