@@ -14,7 +14,7 @@
   <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
     <div>
       <p class="eyebrow mb-1">Account</p>
-      <h2 class="mb-0">My profile</h2>
+      <h2 class="mb-0 fw-bold">My profile</h2>
     </div>
     <a class="edit-btn" href="{{ route('profile.edit') }}">
       <i class="fa-regular fa-pen-to-square"></i>
