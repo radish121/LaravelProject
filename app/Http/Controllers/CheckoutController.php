@@ -120,6 +120,7 @@ class CheckoutController extends Controller
                     'status' => $status,
                     'total' => $total,
                     'shipping_name' => $validated['shipping_name'],
+                    'shipping_phone' => $validated['shipping_phone'],
                     'shipping_address' => $validated['shipping_address'],
                     'shipping_fee' => $shippingFee,
                     'payment_method' => $validated['payment_method'],
@@ -134,13 +135,6 @@ class CheckoutController extends Controller
                         'size' => $line['size'],
                     ]);
                 }
-
-                // Remember phone and address for next time
-                $user->update([
-                    'name'   => $validated['shipping_name'],
-                    'phone'   => $validated['shipping_phone'],
-                    'address' => $validated['shipping_address'],
-                ]);
 
                 CartItem::where('user_id', $user->id)->delete();
 

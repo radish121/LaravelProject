@@ -50,7 +50,6 @@
             <label for="shipping_address" class="form-label">Shipping Address</label>
             <textarea id="shipping_address" name="shipping_address" rows="2" required maxlength="500" placeholder="e.g. Taman bunga"
                       class="form-control">{{ old('shipping_address', $user->address ?? '') }}</textarea>
-            <div class="form-text">Your details will be saved to your profile for next time.</div>
           </div>
 
           <div class="mb-4">

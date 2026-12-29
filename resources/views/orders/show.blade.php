@@ -101,9 +101,20 @@
         </table>
     </div>
 
-    @if ($order->shipping_address)
-        <h2 class="h6 mt-4">Shipping address</h2>
-        <p class="text-secondary" style="white-space: pre-line;">{{ $order->shipping_address }}</p>
+    @if ($order->shipping_name || $order->shipping_phone || $order->shipping_address)
+        <h2 class="h6 mt-4">Shipping details</h2>
+
+        @if ($order->shipping_name)
+            <p class="mb-1">{{ $order->shipping_name }}</p>
+        @endif
+
+        @if ($order->shipping_phone)
+            <p class="mb-1">{{ $order->shipping_phone }}</p>
+        @endif
+
+        @if ($order->shipping_address)
+            <p class="text-secondary mb-0" style="white-space: pre-line;">{{ $order->shipping_address }}</p>
+        @endif
     @endif
 </div>
 @endsection

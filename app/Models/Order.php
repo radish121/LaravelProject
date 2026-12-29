@@ -13,6 +13,7 @@ class Order extends Model
         'status',
         'total',
         'shipping_name',
+        'shipping_phone',
         'shipping_address',
         'shipping_fee',
         'payment_method',
