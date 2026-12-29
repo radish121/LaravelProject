@@ -1,6 +1,5 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  body { font-family: 'Inter', sans-serif; background: #f6f7fb; }
   .navbar { background: #fff; }
   .shop { max-width: 1136px; }
   .shop h1 { font-size: 2rem; font-weight: 700; color: #1f2a3c; margin: 0; }

@@ -20,7 +20,6 @@
 }
 
 body {
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     color: var(--ink);
     background-color: var(--surface);
     -webkit-font-smoothing: antialiased;
@@ -219,7 +218,6 @@ nav,
 
 .price,
 .product-price {
-    font-family: "Bricolage Grotesque", sans-serif;
     font-size: 1.15rem;
     font-weight: 700;
     color: var(--ink);
