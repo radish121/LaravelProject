@@ -107,7 +107,7 @@ class CartController extends Controller
     {
         $validated = $request->validate([
             'size' => ['nullable', 'string', 'max:50'],
-            'quantity' => ['nullable', 'integer', 'min:1', 'max:99'],
+            'quantity' => ['nullable', 'integer', 'min:1'],
         ]);
 
         $request->merge([
@@ -124,7 +124,7 @@ class CartController extends Controller
         $validated = $request->validate([
             'product_id' => ['required', 'integer', 'exists:products,id'],
             'size' => ['nullable', 'string', 'max:50'],
-            'quantity' => ['nullable', 'integer', 'min:1', 'max:99'],
+            'quantity' => ['nullable', 'integer', 'min:1'],
         ]);
 
         $product = Product::with('stocks')->findOrFail($validated['product_id']);
@@ -136,7 +136,7 @@ class CartController extends Controller
             ->first();
 
         if ($stockRow && (int) $stockRow->stock < $quantityToAdd) {
-            return back()->withErrors([
+            return back()->withInput()->withErrors([
                 'quantity' => "Only {$stockRow->stock} left in stock for size {$size}.",
             ]);
         }
@@ -150,8 +150,14 @@ class CartController extends Controller
 
             $newQty = (int) ($item->quantity ?? 0) + $quantityToAdd;
             if ($stockRow && (int) $stockRow->stock < $newQty) {
-                return back()->withErrors([
+                return back()->withInput()->withErrors([
                     'quantity' => "You already have {$item->quantity} in your cart; only {$stockRow->stock} available for size {$size}.",
+                ]);
+            }
+
+            if ($newQty > 99) {
+                return back()->withInput()->withErrors([
+                    'quantity' => 'You can only have up to 99 of each item in your cart.',
                 ]);
             }
 
@@ -164,8 +170,14 @@ class CartController extends Controller
             $newQty = $currentQty + $quantityToAdd;
 
             if ($stockRow && (int) $stockRow->stock < $newQty) {
-                return back()->withErrors([
+                return back()->withInput()->withErrors([
                     'quantity' => "You already have {$currentQty} in your cart; only {$stockRow->stock} available for size {$size}.",
+                ]);
+            }
+
+            if ($newQty > 99) {
+                return back()->withInput()->withErrors([
+                    'quantity' => 'You can only have up to 99 of each item in your cart.',
                 ]);
             }
 
