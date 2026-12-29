@@ -141,13 +141,6 @@ class CheckoutController extends Controller
             return redirect()->route('cart.index')->withErrors($e->errors());
         }
 
-        // remember the shipping details for next time
-        $user->update([
-            'name'    => $validated['shipping_name'],
-            'phone'   => $validated['shipping_phone'],
-            'address' => $validated['shipping_address'],
-        ]);
-
         session()->forget(self::SESSION_KEY);
 
         return redirect()
