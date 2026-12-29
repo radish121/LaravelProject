@@ -117,7 +117,7 @@
               @foreach ($statuses as $s)
                 <a href="{{ route('admin.orders.index', array_filter(['status' => $s, 'q' => $q])) }}"
                    class="status-tab {{ $current === $s ? 'active' : '' }}">
-                  {{ ucfirst($s) }} <span class="count">{{ $counts[$s] ?? 0 }}</span>
+                  {{ ucfirst($s) }} <span class="count">{{ $s === 'pending' ? $carts->count() : ($counts[$s] ?? 0) }}</span>
                 </a>
               @endforeach
             </div>
@@ -143,6 +143,34 @@
         </div>
       </div>
 
+      @if ($current === 'pending')
+      <div class="table-responsive">
+        <table class="table orders-table align-middle mb-0">
+          <thead>
+            <tr><th>Customer</th><th>Items in cart</th><th>Total</th><th>Last updated</th></tr>
+          </thead>
+          <tbody>
+            @forelse ($carts as $cart)
+              <tr>
+                <td>
+                  <div class="fw-semibold">{{ $cart->first()->user?->name ?? 'No name' }}</div>
+                  <div class="text-secondary small">{{ $cart->first()->user?->email }}</div>
+                </td>
+                <td>
+                  @foreach ($cart as $item)
+                    <div>{{ $item->product?->name ?? 'Removed product' }} ({{ $item->size }}) &times; {{ $item->quantity }}</div>
+                  @endforeach
+                </td>
+                <td class="text-nowrap fw-semibold">RM{{ number_format($cart->sum(fn ($i) => ($i->product?->price ?? 0) * $i->quantity), 2) }}</td>
+                <td class="text-nowrap">{{ $cart->max('updated_at')?->format('d M Y, h:i A') }}</td>
+              </tr>
+            @empty
+              <tr><td colspan="4" class="text-center text-muted py-5">No pending carts.</td></tr>
+            @endforelse
+          </tbody>
+        </table>
+      </div>
+      @else
       {{-- table --}}
       <div class="table-responsive">
         <table class="table orders-table align-middle">
@@ -200,7 +228,7 @@
                       <select name="status" class="form-select form-select-sm status-select"
                               aria-label="Change status of order {{ $order->id }}"
                               onchange="this.form.submit()">
-                        @foreach ($statuses as $s)
+                        @foreach (array_diff($statuses, ['pending']) as $s)
                           <option value="{{ $s }}" @selected($order->status === $s)>{{ ucfirst($s) }}</option>
                         @endforeach
                       </select>
@@ -232,6 +260,7 @@
         </span>
         {{ $orders->links() }}
       </div>
+      @endif
     </div>
   </div>
 @endsection

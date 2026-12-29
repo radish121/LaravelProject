@@ -8,6 +8,9 @@
       : (isset($product)
           ? $product->stocks->map(fn ($s) => ['size' => $s->size, 'stock' => $s->stock])->values()->all()
           : [['size' => 'One Size', 'stock' => 0]]);
+
+  $selectedCategory = (string) $val('category_id', $product->category_id ?? '');
+  $isNewCategory    = $selectedCategory === 'new';
 @endphp
 
 <input type="hidden" name="_form" value="{{ $key }}">
@@ -40,15 +43,19 @@
 <div class="row">
   <div class="col-md-6 mb-3">
     <label class="form-label">Category</label>
-    <select name="category_id" class="form-select" required>
+    <select name="category_id" class="form-select category-select" required>
       <option value="">-- Select category --</option>
       @foreach ($categories as $category)
         <option value="{{ $category->id }}"
-          {{ $val('category_id', $product->category_id ?? '') == $category->id ? 'selected' : '' }}>
+          {{ $selectedCategory === (string) $category->id ? 'selected' : '' }}>
           {{ $category->name }}
         </option>
       @endforeach
+      <option value="new" @selected($isNewCategory)>+ Add new category</option>
     </select>
+    <input type="text" name="new_category" maxlength="255" placeholder="New category name" aria-label="New category name"
+           class="form-control mt-2 new-category {{ $isNewCategory ? '' : 'd-none' }}"
+           value="{{ $val('new_category') }}" @required($isNewCategory) @disabled(! $isNewCategory)>
   </div>
   <div class="col-md-6 mb-3">
     <label class="form-label">Material</label>

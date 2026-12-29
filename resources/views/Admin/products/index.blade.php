@@ -292,6 +292,19 @@
   </script>
 @endif
 
+{{-- Show the text box when "+ Add new category" is picked --}}
+<script>
+  document.addEventListener('change', (e) => {
+    if (!e.target.classList.contains('category-select')) return;
+    const input = e.target.parentElement.querySelector('.new-category');
+    const isNew = e.target.value === 'new';
+    input.classList.toggle('d-none', !isNew);
+    input.disabled = !isNew;
+    input.required = isNew;
+    if (isNew) input.focus();
+  });
+</script>
+
 {{-- Add / remove size rows inside the form --}}
 <script>
   document.addEventListener('click', (e) => {

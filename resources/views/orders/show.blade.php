@@ -3,118 +3,84 @@
 @section('title', 'Order #' . str_pad($order->id, 5, '0', STR_PAD_LEFT))
 
 @push('styles')
-<style>
-  .pd-btn-navy {
-    --bs-btn-color:#fff; --bs-btn-bg:#364457; --bs-btn-border-color:#364457;
-    --bs-btn-hover-color:#fff; --bs-btn-hover-bg:#2a3645; --bs-btn-hover-border-color:#2a3645;
-    --bs-btn-active-color:#fff; --bs-btn-active-bg:#2a3645; --bs-btn-active-border-color:#2a3645;
-    --bs-btn-disabled-color:#fff; --bs-btn-disabled-bg:#364457; --bs-btn-disabled-border-color:#364457;
-  }
-  .pd-btn-outline-navy {
-    --bs-btn-color:#364457; --bs-btn-border-color:#364457;
-    --bs-btn-hover-color:#fff; --bs-btn-hover-bg:#364457; --bs-btn-hover-border-color:#364457;
-    --bs-btn-active-color:#fff; --bs-btn-active-bg:#364457; --bs-btn-active-border-color:#364457;
-    --bs-btn-disabled-color:#adb5bd; --bs-btn-disabled-border-color:#dee2e6;
-  }
-  .pd-pills .nav-link { color:#364457; }
-  .pd-pills .nav-link.active { background:#364457; color:#fff; }
-  .pd-link { color:#364457; font-weight:600; }
-</style>
+  @include('partials.shop-styles')
+  <style>
+    .track { display: flex; }
+    .step { flex: 1; text-align: center; position: relative; color: #8a94a6; font-size: .875rem; }
+    .step i { display: flex; width: 36px; height: 36px; margin: 0 auto 8px; border-radius: 50%; align-items: center; justify-content: center; background: #e3e8f0; position: relative; z-index: 1; }
+    .step + .step::before { content: ''; position: absolute; top: 17px; right: 50%; width: 100%; height: 3px; background: #e3e8f0; }
+    .step.done { color: #1f2a3c; font-weight: 600; }
+    .step.done i, .step.done::before { background: #364457; color: #fff; }
+  </style>
 @endpush
 
-
 @section('content')
-<div class="container py-5" style="max-width: 56rem;">
+@php
+  $steps = ['pending' => ['Placed', 'fa-receipt'], 'paid' => ['Paid', 'fa-wallet'], 'shipped' => ['Shipped', 'fa-truck'], 'completed' => ['Completed', 'fa-check']];
+  $current = (int) array_search($order->status, array_keys($steps));
+  $methods = ['fpx' => 'FPX Online Banking', 'e_wallet' => 'E-Wallet', 'card' => 'Credit / Debit Card', 'cod' => 'Cash on Delivery'];
+@endphp
+<div class="container shop py-5">
+  <a href="{{ route('orders.index') }}" class="shop-link small">&larr; Back to my orders</a>
+  <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+    <h1>Order #{{ str_pad($order->id, 5, '0', STR_PAD_LEFT) }}</h1>
+    @include('orders._status', ['status' => $order->status])
+  </div>
+  <p class="text-secondary mt-1">Placed on {{ $order->created_at->format('j F Y, g:i A') }}</p>
 
-    <a href="{{ route('orders.index') }}" class="small text-decoration-none">&larr; Back to my orders</a>
+  <div class="shop-card track mb-4">
+    @foreach (array_values($steps) as $i => [$label, $icon])
+      <div class="step {{ $i <= $current ? 'done' : '' }}"><i class="fa-solid {{ $icon }}"></i>{{ $label }}</div>
+    @endforeach
+  </div>
 
-    <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
-        <h1 class="h3 mb-0">Order #{{ str_pad($order->id, 5, '0', STR_PAD_LEFT) }}</h1>
-        @include('orders._status', ['status' => $order->status])
-    </div>
-    <p class="text-muted small mt-1">Placed on {{ $order->created_at->format('j F Y, g:i A') }}</p>
-
-    <div class="table-responsive mt-4">
-        <table class="table align-middle">
-            <thead>
-                <tr>
-                    <th>Product</th>
-                    <th>Size</th>
-                    <th class="text-end">Price</th>
-                    <th class="text-end">Qty</th>
-                    <th class="text-end">Subtotal</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($order->items as $item)
-                    <tr>
-                        <td>
-                            <div class="d-flex align-items-center gap-3">
-                                @if ($item->product?->image_url)
-                                    <img src="{{ $item->product->image_url }}" alt="" class="rounded"
-                                         style="width: 48px; height: 48px; object-fit: cover;">
-                                @endif
-                                <div>
-                                    {{-- product_name is the saved copy, so it still shows if the product was deleted --}}
-                                    @if ($item->product)
-                                        <a href="{{ route('products.show', $item->product) }}" class="fw-semibold text-decoration-none">{{ $item->product_name }}</a>
-                                        @if ($order->status === 'completed')
-                                            @php
-                                                $review = $item->product->reviews()
-                                                    ->where('user_id', auth()->id())
-                                                    ->where('order_id', $order->id)
-                                                    ->first();
-                                            @endphp
-
-                                            @if ($review)
-                                                <a href="{{ route('reviews.edit', [$item->product, $review]) }}"
-                                                class="d-block small">
-                                                    Update review
-                                                </a>
-                                            @else
-                                                <a href="{{ route('reviews.create', ['product' => $item->product->id, 'order' => $order->id]) }}"
-                                                class="d-block small">
-                                                    Write a review
-                                                </a>
-                                            @endif
-                                        @endif
-                                    @else
-                                        <span class="fw-semibold">{{ $item->product_name }}</span>
-                                        <span class="d-block small text-muted">No longer available</span>
-                                    @endif
-                                </div>
-                            </div>
-                        </td>
-                        <td>{{ $item->size ?? '–' }}</td>
-                        <td class="text-end">RM {{ number_format($item->price, 2) }}</td>
-                        <td class="text-end">{{ $item->quantity }}</td>
-                        <td class="text-end">RM {{ number_format($item->price * $item->quantity, 2) }}</td>
-                    </tr>
-                @endforeach
-            </tbody>
-            <tfoot>
-                <tr>
-                    <th colspan="4" class="text-end">Total</th>
-                    <th class="text-end">RM {{ number_format($order->total, 2) }}</th>
-                </tr>
-            </tfoot>
-        </table>
+  <div class="row g-4 align-items-start">
+    <div class="col-lg-8">
+      <div class="shop-card">
+        <div class="shop-title mb-4">Items</div>
+        @foreach ($order->items as $item)
+          <div class="shop-row d-flex gap-3">
+            @if ($item->product?->image_url)
+              <img src="{{ $item->product->image_url }}" alt="" class="shop-thumb">
+            @endif
+            <div class="flex-grow-1">
+              @if ($item->product)
+                <a href="{{ route('products.show', $item->product) }}" class="shop-link">{{ $item->product->name }}</a>
+              @else
+                <span class="fw-semibold">Product no longer available</span>
+              @endif
+              <div class="small text-secondary">Size: {{ $item->size ?? '–' }}</div>
+              <div class="small text-secondary">RM {{ number_format($item->price, 2) }} &times; {{ $item->quantity }}</div>
+              @if ($item->product && $order->status === 'completed')
+                @php
+                  $review = $item->product->reviews()->where('user_id', auth()->id())->where('order_id', $order->id)->first();
+                @endphp
+                <a class="small" href="{{ $review ? route('reviews.edit', [$item->product, $review]) : route('reviews.create', ['product' => $item->product->id, 'order' => $order->id]) }}">
+                  {{ $review ? 'Update review' : 'Write a review' }}
+                </a>
+              @endif
+            </div>
+            <span class="fw-bold text-nowrap">RM {{ number_format($item->price * $item->quantity, 2) }}</span>
+          </div>
+        @endforeach
+      </div>
     </div>
 
-    @if ($order->shipping_name || $order->shipping_phone || $order->shipping_address)
-        <h2 class="h6 mt-4">Shipping details</h2>
+    <div class="col-lg-4">
+      <div class="shop-card">
+        <div class="shop-title mb-3">Payment Summary</div>
+        <div class="shop-line"><span>Subtotal</span><span>RM {{ number_format($order->total - $order->shipping_fee, 2) }}</span></div>
+        <div class="shop-line"><span>Shipping Fee</span><span>RM {{ number_format($order->shipping_fee, 2) }}</span></div>
+        <div class="shop-total mb-3"><span>Total</span><span>RM {{ number_format($order->total, 2) }}</span></div>
+        <div class="small text-secondary">Method: {{ $methods[$order->payment_method] ?? '–' }}</div>
+      </div>
 
-        @if ($order->shipping_name)
-            <p class="mb-1">{{ $order->shipping_name }}</p>
-        @endif
-
-        @if ($order->shipping_phone)
-            <p class="mb-1">{{ $order->shipping_phone }}</p>
-        @endif
-
-        @if ($order->shipping_address)
-            <p class="text-secondary mb-0" style="white-space: pre-line;">{{ $order->shipping_address }}</p>
-        @endif
-    @endif
+      <div class="shop-card mt-4">
+        <div class="shop-title mb-3">Shipping Address</div>
+        <div class="fw-semibold">{{ $order->shipping_name }}</div>
+        <div class="text-secondary" style="white-space: pre-line;">{{ $order->shipping_address }}</div>
+      </div>
+    </div>
+  </div>
 </div>
 @endsection

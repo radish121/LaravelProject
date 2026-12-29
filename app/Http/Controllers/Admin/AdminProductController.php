@@ -12,20 +12,38 @@ use Illuminate\Support\Facades\Storage;
 
 class AdminProductController extends Controller
 {
-    private function rules(): array
+    private function rules(Request $request): array
     {
+        $isNewCategory = $request->input('category_id') === 'new';
+
         return [
             'name'          => 'required|string|max:255',
             'short_desc'    => 'nullable|string|max:255',
             'description'   => 'nullable|string',
             'price'         => 'required|numeric|min:0',
             'material'      => 'nullable|string|max:255',
-            'category_id'   => 'required|exists:categories,id',
+            'category_id'   => $isNewCategory ? 'required' : 'required|exists:categories,id',
+            // "All" is reserved by the shop's category filter
+            'new_category'  => $isNewCategory ? ['required', 'string', 'max:255', 'not_regex:/^all$/i'] : ['exclude'],
             'image'         => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'sizes'         => 'required|array|min:1',
             'sizes.*.size'  => 'required|string|max:50|distinct',
             'sizes.*.stock' => 'required|integer|min:0',
         ];
+    }
+
+    // swap "new" for a real category id, reusing a category with the same name
+    private function resolveCategory(array $data): array
+    {
+        if ($data['category_id'] === 'new') {
+            $name = $data['new_category'];
+            $category = Category::whereRaw('LOWER(name) = ?', [mb_strtolower($name)])->first()
+                ?? Category::forceCreate(['name' => $name]);
+            $data['category_id'] = $category->id;
+        }
+        unset($data['new_category']);
+
+        return $data;
     }
 
     // create/update one product_stocks row per size, remove sizes that were deleted in the form
@@ -69,7 +87,7 @@ class AdminProductController extends Controller
 }
     public function store(Request $request)
     {
-        $data = $request->validate($this->rules());
+        $data = $this->resolveCategory($request->validate($this->rules($request), ['new_category.not_regex' => '"All" cannot be used as a category name.']));
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('products', 'public');
@@ -83,7 +101,7 @@ class AdminProductController extends Controller
 
     public function update(Request $request, Product $product)
     {
-        $data = $request->validate($this->rules());
+        $data = $this->resolveCategory($request->validate($this->rules($request), ['new_category.not_regex' => '"All" cannot be used as a category name.']));
 
         if ($request->hasFile('image')) {
             if ($product->image) {
